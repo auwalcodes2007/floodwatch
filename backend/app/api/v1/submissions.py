@@ -2,16 +2,27 @@ from datetime import datetime
 import math
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
-from sqlalchemy import select
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile, status
+from sqlalchemy import func, or_, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
 from app.db.session import get_db
 from app.models.area import Area
+from app.models.confirmation import Confirmation
 from app.models.submission import Submission
-from app.schemas.submission import SubmissionCreateResponse
-from app.services.geo import OutsideFCTError, find_area_for_point
+from app.schemas.submission import (
+    ConfirmSubmissionRequest,
+    ConfirmSubmissionResponse,
+    PublicSubmissionOut,
+    SubmissionCreateResponse,
+)
+from app.services.geo import (
+    OutsideFCTError,
+    find_area_for_point,
+    get_approximate_area_point,
+)
 from app.services.rate_limit import (
     RateLimitExceededError,
     enforce_submission_rate_limit,
@@ -180,4 +191,180 @@ def create_submission(
         latitude=None if submission.hide_location else submission.latitude,
         longitude=None if submission.hide_location else submission.longitude,
         created_at=submission.created_at,
+    )
+
+
+@router.get(
+    "",
+    response_model=list[PublicSubmissionOut],
+    summary="List active flood reports for the public live map",
+)
+def list_active_submissions(
+    area_id: Annotated[int | None, Query(ge=1, description="Filter active reports by LGA ID")] = None,
+    device_id: Annotated[str | None, Query(max_length=128, description="Optional anonymous device ID")] = None,
+    db: Session = Depends(get_db),
+) -> list[PublicSubmissionOut]:
+    """Return active, non-removed, non-cleared flood reports (FR-05, FR-11, FR-12)."""
+    stmt = (
+        select(Submission, Area)
+        .join(Area, Submission.area_id == Area.id)
+        .where(
+            Submission.is_removed.is_(False),
+            or_(Area.cleared_at.is_(None), Submission.created_at > Area.cleared_at),
+        )
+        .order_by(Submission.created_at.desc(), Submission.id.desc())
+    )
+    if area_id is not None:
+        stmt = stmt.where(Submission.area_id == area_id)
+
+    rows = db.execute(stmt).all()
+    if not rows:
+        return []
+
+    submission_ids = [submission.id for submission, _ in rows]
+
+    counts_rows = db.execute(
+        select(Confirmation.submission_id, func.count(Confirmation.id))
+        .where(Confirmation.submission_id.in_(submission_ids))
+        .group_by(Confirmation.submission_id)
+    ).all()
+    counts_by_id = {sub_id: int(count) for sub_id, count in counts_rows}
+
+    clean_device_id = device_id.strip() if device_id else None
+    confirmed_ids: set[int] = set()
+    if clean_device_id:
+        confirmed_ids = set(
+            db.scalars(
+                select(Confirmation.submission_id).where(
+                    Confirmation.submission_id.in_(submission_ids),
+                    Confirmation.device_id == clean_device_id,
+                )
+            ).all()
+        )
+
+    results: list[PublicSubmissionOut] = []
+    for submission, area in rows:
+        if submission.hide_location:
+            # FR-05: Never leak exact GPS coordinates on public endpoints when hidden.
+            public_lat, public_lon = get_approximate_area_point(
+                area.boundary,
+                seed=submission.id,
+            )
+        else:
+            public_lat, public_lon = submission.latitude, submission.longitude
+
+        results.append(
+            PublicSubmissionOut(
+                id=submission.id,
+                area_id=area.id,
+                area_name=area.name,
+                photo_url=submission.photo_url,
+                description=submission.description,
+                hide_location=submission.hide_location,
+                latitude=public_lat,
+                longitude=public_lon,
+                confirmations_count=counts_by_id.get(submission.id, 0),
+                confirmed_by_me=submission.id in confirmed_ids,
+                is_own_report=bool(clean_device_id and submission.device_id == clean_device_id),
+                created_at=submission.created_at,
+            )
+        )
+
+    return results
+
+
+@router.post(
+    "/{submission_id}/confirm",
+    response_model=ConfirmSubmissionResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Confirm an existing flood report ('I see this too')",
+)
+def confirm_submission(
+    submission_id: int,
+    payload: ConfirmSubmissionRequest,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> ConfirmSubmissionResponse:
+    """Record one confirmation per device per submission and increment LGA count (FR-10)."""
+    clean_device_id = payload.device_id.strip()
+    if len(clean_device_id) < 8:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="A valid device_id is required.",
+        )
+
+    submission = db.scalar(select(Submission).where(Submission.id == submission_id))
+    if submission is None or submission.is_removed:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Flood report not found or no longer active.",
+        )
+
+    locked_area = db.scalar(
+        select(Area).where(Area.id == submission.area_id).with_for_update()
+    )
+    if locked_area is None or (
+        locked_area.cleared_at is not None
+        and submission.created_at <= locked_area.cleared_at
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Flood report is no longer active.",
+        )
+
+    if submission.device_id == clean_device_id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="You cannot confirm your own flood report.",
+        )
+
+    already_confirmed = db.scalar(
+        select(Confirmation.id).where(
+            Confirmation.submission_id == submission_id,
+            Confirmation.device_id == clean_device_id,
+        )
+    )
+    if already_confirmed is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="You have already confirmed this flood report from this device.",
+        )
+
+    confirmation = Confirmation(
+        submission_id=submission.id,
+        device_id=clean_device_id,
+    )
+    db.add(confirmation)
+    locked_area.report_count += 1
+    locked_area.update_priority(
+        medium_threshold=settings.MEDIUM_PRIORITY_THRESHOLD,
+        high_threshold=settings.HIGH_PRIORITY_THRESHOLD,
+    )
+
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="You have already confirmed this flood report from this device.",
+        ) from exc
+
+    db.refresh(locked_area)
+    confirmations_count = (
+        db.scalar(
+            select(func.count(Confirmation.id)).where(
+                Confirmation.submission_id == submission.id
+            )
+        )
+        or 0
+    )
+
+    return ConfirmSubmissionResponse(
+        submission_id=submission.id,
+        area_id=locked_area.id,
+        area_name=locked_area.name,
+        area_report_count=locked_area.report_count,
+        confirmations_count=int(confirmations_count),
+        confirmed_by_me=True,
     )

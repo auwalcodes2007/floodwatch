@@ -43,10 +43,30 @@ export function fetchAreas() {
   return request("/areas");
 }
 
+export function fetchSubmissions({ areaId = null, deviceId = "" } = {}) {
+  const params = new URLSearchParams();
+  if (areaId !== null && areaId !== undefined) {
+    params.set("area_id", String(areaId));
+  }
+  if (deviceId) {
+    params.set("device_id", deviceId);
+  }
+  const query = params.toString();
+  return request(query ? `/submissions?${query}` : "/submissions");
+}
+
 export function submitReport(formData) {
   // Note: Do NOT set Content-Type manually for FormData; the browser adds the multipart boundary.
   return request("/submissions", {
     method: "POST",
     body: formData,
+  });
+}
+
+export function confirmSubmission(submissionId, deviceId) {
+  return request(`/submissions/${submissionId}/confirm`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ device_id: deviceId }),
   });
 }

@@ -1,4 +1,4 @@
-export default function Header({ apiStatus, areaCount }) {
+export default function Header({ apiStatus, areaCount, activeReportCount = 0 }) {
   const dotClass =
     apiStatus === "connected"
       ? "status-dot status-dot--ok"
@@ -8,7 +8,7 @@ export default function Header({ apiStatus, areaCount }) {
 
   const statusLabel =
     apiStatus === "connected"
-      ? `${areaCount} Abuja LGAs`
+      ? `${activeReportCount} active · ${areaCount} LGAs`
       : apiStatus === "error"
       ? "API offline"
       : "Connecting...";
