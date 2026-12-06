@@ -8,7 +8,7 @@ export default function Header({ apiStatus, areaCount }) {
 
   const statusLabel =
     apiStatus === "connected"
-      ? `${areaCount} Abuja LGAs loaded`
+      ? `${areaCount} Abuja LGAs`
       : apiStatus === "error"
       ? "API offline"
       : "Connecting...";
@@ -16,11 +16,27 @@ export default function Header({ apiStatus, areaCount }) {
   return (
     <header className="app-header">
       <div className="brand">
-        <h1 className="brand-title">FloodWatch</h1>
-        <p className="brand-subtitle">Abuja FCT Live Flood Map</p>
+        <div className="brand-mark" aria-hidden="true">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />
+          </svg>
+        </div>
+        <div className="brand-text">
+          <h1 className="brand-title">FloodWatch Abuja</h1>
+          <p className="brand-subtitle">Live flood map &amp; citizen reporting</p>
+        </div>
       </div>
 
-      <div className="header-status">
+      <div className="header-actions">
         <span className="status-pill">
           <span className={dotClass} aria-hidden="true" />
           <span>{statusLabel}</span>

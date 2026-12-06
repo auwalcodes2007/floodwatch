@@ -1,9 +1,12 @@
 from functools import lru_cache
 import json
+from pathlib import Path
 from typing import Annotated
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+BACKEND_ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 
 
 class Settings(BaseSettings):
@@ -21,8 +24,19 @@ class Settings(BaseSettings):
     MEDIUM_PRIORITY_THRESHOLD: int = 3
     HIGH_PRIORITY_THRESHOLD: int = 7
 
+    # Cloudinary external photo storage (FR-03, NFR)
+    CLOUDINARY_CLOUD_NAME: str = ""
+    CLOUDINARY_API_KEY: str = ""
+    CLOUDINARY_API_SECRET: str = ""
+    CLOUDINARY_FOLDER: str = "floodwatch/submissions"
+    MAX_UPLOAD_BYTES: int = 5 * 1024 * 1024
+
+    # Anti-abuse submission rate limits per device_id / IP (FR-10, NFR)
+    SUBMISSION_RATE_LIMIT_MAX: int = 5
+    SUBMISSION_RATE_LIMIT_WINDOW_SECONDS: int = 900
+
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=BACKEND_ENV_FILE,
         env_file_encoding="utf-8",
         extra="ignore",
     )
