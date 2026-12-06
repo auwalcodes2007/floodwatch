@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FloodWatch Abuja — Clickable prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#E7ECF1;color:#142B45}
+a{text-decoration:none}
+input::placeholder,textarea::placeholder{color:#6B7A8D}
+#bar{position:sticky;top:0;z-index:50;background:#0E2033;color:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 16px;font-size:13px}
+#bar b{font-size:14px;margin-right:4px}
+#bar a,#bar select{height:36px;box-sizing:border-box;border-radius:8px;border:1px solid #3C5470;background:#17304A;color:#fff;padding:0 12px;display:inline-flex;align-items:center;font:600 13px 'Inter',sans-serif}
+#bar .sp{flex:1}
+.screen.mobile{padding:28px 0;justify-content:center}
+.screen.mobile:not([hidden]){display:flex}
+.screen.mobile>div{flex:none;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(20,43,69,.28)}
+.screen.desktop{background:#fff}
+</style>
+</head>
+<body>
+<div id="bar">
+<b>FloodWatch Abuja · Prototype</b>
+<a href="#R1_Login">Resident app</a>
+<a href="#S1_StaffLogin">Staff log in</a>
+<a href="#Main">Design system</a>
+<span class="sp"></span>
+<label for="jump" style="position:absolute;left:-9999px">Jump to screen</label>
+<select id="jump" aria-label="Jump to screen">
+<option value="R1_Login">Resident · Log in</option>
+<option value="R2_Register">Resident · Register</option>
+<option value="R3_Home">Resident · Home map</option>
+<option value="R4_NewReport">Resident · New report</option>
+<option value="R5_PinLocation">Resident · Pin location</option>
+<option value="R6_Submitted">Resident · Submitted</option>
+<option value="R7_MyReports">Resident · My reports</option>
+<option value="R8_ReportDetail">Resident · Report tracking</option>
+<option value="R9_Notifications">Resident · Alerts</option>
+<option value="S1_StaffLogin">Staff · Log in</option>
+<option value="A1_Overview">Admin · Overview</option>
+<option value="A2_LiveMap">Admin · Live map</option>
+<option value="A3_Reports">Admin · Reports queue</option>
+<option value="A4_ReportReview">Admin · Review and assign</option>
+<option value="A5_Teams">Admin · Response teams</option>
+<option value="A6_Analytics">Admin · Analytics</option>
+<option value="G1_MyTasks">Official · My assignments</option>
+<option value="G2_TaskUpdate">Official · Update status</option>
+<option value="Main">Design system</option>
+<option value="InfoArch">Structure and flow</option>
+</select>
+</div>
+<section class="screen mobile" id="s-R1_Login" hidden>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#fff;color:#142B45;font-family:'Inter',sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div style="background:#142B45;padding:56px 24px 40px;color:#fff;display:flex;flex-direction:column;gap:16px;position:relative">
+<div style="width:56px;height:56px;border-radius:16px;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+<div><h1 style="margin:0;font-size:28px;line-height:36px;font-weight:700">FloodWatch Abuja</h1>
+<p style="margin:6px 0 0;font-size:15px;line-height:22px;color:#D5DEE9">Report floods and blocked drains. Watch them get fixed.</p></div>
+</div>
+<div style="flex:1;padding:32px 24px 24px;display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-size:22px;line-height:30px;font-weight:700">Welcome back</h2>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="em" style="font-size:13px;font-weight:600">Email address</label><input id="em" type="email" placeholder="you@example.com" style="height:48px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:15px 'Inter',sans-serif;color:#142B45"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="pw" style="font-size:13px;font-weight:600">Password</label><input id="pw" type="password" placeholder="Enter your password" style="height:48px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:15px 'Inter',sans-serif;color:#142B45"><a href="#" style="font-size:13px;font-weight:600;color:#11615E;align-self:flex-end;min-height:32px;display:flex;align-items:center">Forgot password?</a></div>
+<a href="#R3_Home" style="height:48px;border-radius:10px;background:#167D79;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Log in</a>
+<div style="text-align:center;font-size:14px;color:#5B6B7F">New to FloodWatch? <a href="#R2_Register" style="color:#11615E;font-weight:600">Create an account</a></div>
+<div style="margin-top:auto;border-top:1px solid #E2E8F0;padding-top:16px;text-align:center;font-size:13px;color:#5B6B7F">Government official or administrator?<br><a href="#S1_StaffLogin" style="color:#11615E;font-weight:600;display:inline-block;padding:8px 0">Staff log in</a></div>
+</div>
+</div>
+</section>
+<section class="screen mobile" id="s-R2_Register" hidden>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#fff;color:#142B45;font-family:'Inter',sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div style="height:64px;padding:12px 8px 0;display:flex;align-items:center">
+<a href="#R1_Login" aria-label="Back to log in" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#142B45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+</div>
+<div style="flex:1;padding:8px 24px 24px;display:flex;flex-direction:column;gap:18px">
+<div><h1 style="margin:0;font-size:28px;line-height:36px;font-weight:700">Create your account</h1>
+<p style="margin:6px 0 0;font-size:15px;line-height:22px;color:#5B6B7F">So we can update you when your report moves forward.</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="fn" style="font-size:13px;font-weight:600">Full name</label><input id="fn" placeholder="Your full name" style="height:48px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:15px 'Inter',sans-serif;color:#142B45"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="em" style="font-size:13px;font-weight:600">Email address</label><input id="em" type="email" placeholder="you@example.com" style="height:48px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:15px 'Inter',sans-serif;color:#142B45"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="ph" style="font-size:13px;font-weight:600">Phone number</label><input id="ph" type="tel" placeholder="080 0000 0000" style="height:48px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:15px 'Inter',sans-serif;color:#142B45"><span style="font-size:12px;color:#5B6B7F">Used for WhatsApp or SMS status alerts.</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="pw" style="font-size:13px;font-weight:600">Password</label><input id="pw" type="password" placeholder="At least 8 characters" style="height:48px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:15px 'Inter',sans-serif;color:#142B45"></div>
+<div style="display:flex;align-items:flex-start;gap:12px;font-size:13px;line-height:20px;color:#5B6B7F"><input id="tc" type="checkbox" style="width:22px;height:22px;margin:0;accent-color:#167D79;flex:none"><label for="tc">I agree to the Terms and the Privacy Notice. My photos and location are shared with the authorities.</label></div>
+<a href="#R3_Home" style="margin-top:auto;height:48px;border-radius:10px;background:#167D79;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Create account</a>
+<div style="text-align:center;font-size:14px;color:#5B6B7F">Already registered? <a href="#R1_Login" style="color:#11615E;font-weight:600">Log in</a></div>
+</div>
+</div>
+</section>
+<section class="screen mobile" id="s-R3_Home" hidden>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#EEF1EA;color:#142B45;font-family:'Inter',sans-serif">
+<div style="position:absolute;left:0;top:0;width:390px;height:760px"><div style="width:100%;height:100%;position:relative;overflow:hidden;background:#EEF1EA">
+<svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="position:absolute;inset:0;display:block" aria-hidden="true">
+<rect width="800" height="800" fill="#EEF1EA"/>
+<path d="M-20 560 C120 520 220 600 360 560 S620 470 820 520 L820 640 C640 600 520 690 360 660 S100 650 -20 680z" fill="#CFE3F0"/>
+<path d="M520 60h200v150H520z" fill="#DCE9D3"/>
+<path d="M60 90h180v120H60z" fill="#DCE9D3"/>
+<g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round">
+<path d="M-20 300 L820 270"/><path d="M-20 420 L820 440"/><path d="M-20 130 L820 160"/><path d="M-20 740 L820 720"/>
+<path d="M260 -20 L290 820"/><path d="M500 -20 L470 820"/><path d="M700 -20 L720 820"/><path d="M90 -20 L70 820"/>
+</g>
+<g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M-20 220 L820 210"/><path d="M-20 360 L820 350"/><path d="M-20 500 L820 490"/><path d="M-20 620 L820 610"/>
+<path d="M170 -20 L180 820"/><path d="M380 -20 L370 820"/><path d="M600 -20 L610 820"/><path d="M790 -20 L800 820"/>
+</g>
+<g stroke="#D9DED3" stroke-width="1.5" fill="none">
+<path d="M-20 300 L820 270"/><path d="M-20 420 L820 440"/><path d="M260 -20 L290 820"/><path d="M500 -20 L470 820"/>
+</g>
+<g fill="#E1E5DC">
+<rect x="296" y="316" width="52" height="34" rx="3"/><rect x="396" y="236" width="60" height="40" rx="3"/><rect x="520" y="316" width="64" height="40" rx="3"/><rect x="110" y="236" width="50" height="38" rx="3"/><rect x="620" y="376" width="56" height="40" rx="3"/><rect x="196" y="446" width="58" height="36" rx="3"/><rect x="396" y="446" width="66" height="34" rx="3"/><rect x="520" y="146" width="40" height="30" rx="3"/>
+</g>
+</svg>
+</div></div>
+
+<!-- pins -->
+<div style="position:absolute;left:78px;top:250px;width:22px;height:22px;border-radius:50%;background:#16A34A;border:3px solid #fff;box-shadow:0 2px 6px rgba(20,43,69,.3)"></div>
+<div style="position:absolute;left:300px;top:196px;width:22px;height:22px;border-radius:50%;background:#F59E0B;border:3px solid #fff;box-shadow:0 2px 6px rgba(20,43,69,.3)"></div>
+<div style="position:absolute;left:210px;top:330px;width:22px;height:22px;border-radius:50%;background:#F59E0B;border:3px solid #fff;box-shadow:0 2px 6px rgba(20,43,69,.3)"></div>
+<div style="position:absolute;left:104px;top:352px;width:22px;height:22px;border-radius:50%;background:#D92D20;border:3px solid #fff;box-shadow:0 2px 6px rgba(20,43,69,.3)"></div>
+<div style="position:absolute;left:290px;top:388px;width:44px;height:44px;border-radius:50%;background:#D92D20;border:3px solid #fff;box-shadow:0 0 0 8px rgba(217,45,32,.18);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center">5</div>
+<!-- selected report -->
+<div style="position:absolute;left:172px;top:420px;width:28px;height:28px;border-radius:50%;background:#D92D20;border:4px solid #fff;box-shadow:0 0 0 3px #142B45,0 3px 8px rgba(20,43,69,.35)"></div>
+<!-- you are here -->
+<div style="position:absolute;left:226px;top:476px;width:18px;height:18px;border-radius:50%;background:#1A57A8;border:3px solid #fff;box-shadow:0 0 0 10px rgba(26,87,168,.18)"></div>
+
+<!-- search + filters -->
+<div style="position:absolute;left:16px;right:16px;top:52px;display:flex;flex-direction:column;gap:10px">
+<div style="height:48px;background:#fff;border-radius:24px;box-shadow:0 4px 14px rgba(20,43,69,.14);display:flex;align-items:center;gap:10px;padding:0 16px;color:#5B6B7F">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#142B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+<label for="q" style="position:absolute;left:-9999px">Search area or street</label><input id="q" placeholder="Search area or street" style="border:0;outline:0;background:transparent;flex:1;font:15px 'Inter',sans-serif;color:#142B45;height:44px">
+</div>
+<div style="display:flex;gap:8px">
+<span style="height:40px;padding:0 16px;border-radius:20px;background:#142B45;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;box-shadow:0 2px 8px rgba(20,43,69,.2)">All</span>
+<span style="height:40px;padding:0 16px;border-radius:20px;background:#fff;color:#142B45;font-size:13px;font-weight:600;display:flex;align-items:center;box-shadow:0 2px 8px rgba(20,43,69,.14)">Flooding</span>
+<span style="height:40px;padding:0 16px;border-radius:20px;background:#fff;color:#142B45;font-size:13px;font-weight:600;display:flex;align-items:center;box-shadow:0 2px 8px rgba(20,43,69,.14)">Blocked drain</span>
+<span style="height:40px;padding:0 16px;border-radius:20px;background:#fff;color:#142B45;font-size:13px;font-weight:600;display:flex;align-items:center;box-shadow:0 2px 8px rgba(20,43,69,.14)">Mine</span>
+</div>
+</div>
+
+<!-- locate button -->
+<button aria-label="Centre map on my location" style="position:absolute;right:16px;top:536px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(20,43,69,.18);display:flex;align-items:center;justify-content:center;color:#142B45"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+
+<!-- selected report sheet -->
+<a href="#R8_ReportDetail" style="position:absolute;left:16px;right:16px;top:600px;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(20,43,69,.18);padding:14px 16px;display:flex;flex-direction:column;gap:8px;color:#142B45">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">Blocked drain · 0.4 km away</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High</span></div>
+<div style="font-size:16px;font-weight:600;line-height:22px">Drain blocked beside primary school</div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:#5B6B7F">Lugbe · reported 12 min ago</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E3EEFC;color:#1A57A8"><i style="width:6px;height:6px;border-radius:50%;background:#1A57A8"></i>Verified</span></div>
+</a>
+
+<div style="position:absolute;left:0;right:0;bottom:0;height:84px"><nav aria-label="Main" style="width:100%;height:84px;box-sizing:border-box;background:#fff;border-top:1px solid #E2E8F0;padding:8px 12px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;font-family:'Inter',sans-serif">
+<a href="#R3_Home" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;min-height:44px;color:#167D79;font-weight:700;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Map</a>
+<a href="#R7_MyReports" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;min-height:44px;color:#5B6B7F;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>My reports</a>
+<a href="#R4_NewReport" style="display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:#167D79;min-height:44px;justify-content:center"><span style="width:44px;height:44px;border-radius:50%;background:#167D79;display:flex;align-items:center;justify-content:center;margin-top:-18px;box-shadow:0 6px 16px rgba(22,125,121,.35)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Report</a>
+<a href="#R9_Notifications" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;min-height:44px;color:#5B6B7F;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Alerts</a>
+</nav></div>
+</div>
+</section>
+<section class="screen mobile" id="s-R4_NewReport" hidden>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F5F7FA;color:#142B45;font-family:'Inter',sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div style="background:#fff;padding:48px 8px 12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #E2E8F0">
+<div><h1 style="margin:0;font-size:20px;line-height:28px;font-weight:700">New report</h1><div style="font-size:13px;color:#5B6B7F">Step 1 of 2 · What is happening?</div></div>
+<a href="#R3_Home" aria-label="Cancel report" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#142B45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+</div>
+<div style="height:4px;background:#E2E8F0"><div style="width:50%;height:4px;background:#167D79"></div></div>
+<div style="flex:1;padding:20px 16px 20px;display:flex;flex-direction:column;gap:18px">
+
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+<legend style="font-size:13px;font-weight:600;padding:0 0 8px">Type of problem</legend>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="min-height:64px;box-sizing:border-box;border:2px solid #167D79;background:#E9F3F2;border-radius:12px;padding:8px 6px;text-align:center;font-size:13px;font-weight:700;color:#11615E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>Flooding</div>
+<div style="min-height:64px;box-sizing:border-box;border:1.5px solid #CBD5E1;background:#fff;border-radius:12px;padding:8px 6px;text-align:center;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg>Blocked drain</div>
+<div style="min-height:64px;box-sizing:border-box;border:1.5px solid #CBD5E1;background:#fff;border-radius:12px;padding:8px 6px;text-align:center;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v12M12 6v12M17 6v12"/></svg>Drain cover missing</div>
+</div>
+</fieldset>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-size:13px;font-weight:600">Photo <span style="font-weight:500;color:#5B6B7F">· required</span></div>
+<div style="height:132px;border:2px dashed #94A3B8;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#167D79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+<div style="display:flex;gap:8px">
+<button style="height:44px;padding:0 16px;border-radius:10px;border:0;background:#167D79;color:#fff;font:600 14px 'Inter',sans-serif">Take photo</button>
+<button style="height:44px;padding:0 16px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#142B45;font:600 14px 'Inter',sans-serif">From gallery</button>
+</div>
+</div>
+<div style="font-size:12px;color:#5B6B7F">Add up to 3 photos. Images are compressed to save data.</div>
+</div>
+
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+<legend style="font-size:13px;font-weight:600;padding:0 0 8px">How severe is it?</legend>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="min-height:56px;box-sizing:border-box;border:1.5px solid #CBD5E1;background:#fff;border-radius:12px;padding:8px 6px;text-align:center;font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:center">Low<span style="font-size:11px;font-weight:400;color:#5B6B7F">Puddles, passable</span></div>
+<div style="min-height:56px;box-sizing:border-box;border:2px solid #167D79;background:#E9F3F2;border-radius:12px;padding:8px 6px;text-align:center;font-size:14px;font-weight:700;color:#11615E;display:flex;flex-direction:column;justify-content:center">Medium<span style="font-size:11px;font-weight:400;color:#3D5A5A">Road is wet</span></div>
+<div style="min-height:56px;box-sizing:border-box;border:1.5px solid #CBD5E1;background:#fff;border-radius:12px;padding:8px 6px;text-align:center;font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:center">High<span style="font-size:11px;font-weight:400;color:#5B6B7F">Not passable</span></div>
+</div>
+</fieldset>
+
+<div style="display:flex;flex-direction:column;gap:6px"><label for="ds" style="font-size:13px;font-weight:600">Description <span style="font-weight:500;color:#5B6B7F">· optional</span></label>
+<textarea id="ds" placeholder="What can you see? For example: water is rising, drain full of silt." style="height:84px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:12px 14px;font:14px/20px 'Inter',sans-serif;color:#142B45;resize:none"></textarea></div>
+
+<a href="#R5_PinLocation" style="margin-top:auto;height:48px;border-radius:10px;background:#167D79;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px">Next: set location<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+</div>
+</div>
+</section>
+<section class="screen mobile" id="s-R5_PinLocation" hidden>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#fff;color:#142B45;font-family:'Inter',sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div style="background:#fff;padding:48px 8px 12px 8px;display:flex;align-items:center;gap:4px;border-bottom:1px solid #E2E8F0">
+<a href="#R4_NewReport" aria-label="Back" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#142B45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+<div><h1 style="margin:0;font-size:20px;line-height:28px;font-weight:700">Where is it?</h1><div style="font-size:13px;color:#5B6B7F">Step 2 of 2 · Drag the map to place the pin</div></div>
+</div>
+<div style="height:4px;background:#E2E8F0"><div style="width:100%;height:4px;background:#167D79"></div></div>
+
+<div style="position:relative;height:330px;flex:none;overflow:hidden">
+<div style="position:absolute;inset:0"><div style="width:100%;height:100%;position:relative;overflow:hidden;background:#EEF1EA">
+<svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="position:absolute;inset:0;display:block" aria-hidden="true">
+<rect width="800" height="800" fill="#EEF1EA"/>
+<path d="M-20 560 C120 520 220 600 360 560 S620 470 820 520 L820 640 C640 600 520 690 360 660 S100 650 -20 680z" fill="#CFE3F0"/>
+<path d="M520 60h200v150H520z" fill="#DCE9D3"/>
+<path d="M60 90h180v120H60z" fill="#DCE9D3"/>
+<g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round">
+<path d="M-20 300 L820 270"/><path d="M-20 420 L820 440"/><path d="M-20 130 L820 160"/><path d="M-20 740 L820 720"/>
+<path d="M260 -20 L290 820"/><path d="M500 -20 L470 820"/><path d="M700 -20 L720 820"/><path d="M90 -20 L70 820"/>
+</g>
+<g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M-20 220 L820 210"/><path d="M-20 360 L820 350"/><path d="M-20 500 L820 490"/><path d="M-20 620 L820 610"/>
+<path d="M170 -20 L180 820"/><path d="M380 -20 L370 820"/><path d="M600 -20 L610 820"/><path d="M790 -20 L800 820"/>
+</g>
+<g stroke="#D9DED3" stroke-width="1.5" fill="none">
+<path d="M-20 300 L820 270"/><path d="M-20 420 L820 440"/><path d="M260 -20 L290 820"/><path d="M500 -20 L470 820"/>
+</g>
+<g fill="#E1E5DC">
+<rect x="296" y="316" width="52" height="34" rx="3"/><rect x="396" y="236" width="60" height="40" rx="3"/><rect x="520" y="316" width="64" height="40" rx="3"/><rect x="110" y="236" width="50" height="38" rx="3"/><rect x="620" y="376" width="56" height="40" rx="3"/><rect x="196" y="446" width="58" height="36" rx="3"/><rect x="396" y="446" width="66" height="34" rx="3"/><rect x="520" y="146" width="40" height="30" rx="3"/>
+</g>
+</svg>
+</div></div>
+<svg width="44" height="56" viewBox="0 0 44 56" style="position:absolute;left:173px;top:100px" aria-label="Report location pin" role="img"><path d="M22 54C22 54 40 36 40 21A18 18 0 0 0 4 21c0 15 18 33 18 33z" fill="#D92D20" stroke="#fff" stroke-width="3"/><circle cx="22" cy="21" r="6" fill="#fff"/></svg>
+<div style="position:absolute;left:187px;top:160px;width:16px;height:6px;border-radius:50%;background:rgba(20,43,69,.25)"></div>
+<button aria-label="Use my current location" style="position:absolute;right:16px;bottom:16px;height:44px;padding:0 16px;border-radius:22px;border:0;background:#fff;box-shadow:0 4px 14px rgba(20,43,69,.2);display:flex;align-items:center;gap:8px;font:600 14px 'Inter',sans-serif;color:#142B45"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#167D79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Use my location</button>
+</div>
+
+<div style="flex:1;padding:20px 16px 20px;display:flex;flex-direction:column;gap:14px;background:#F5F7FA">
+<div style="display:flex;flex-direction:column;gap:6px"><label for="ad" style="font-size:13px;font-weight:600">Street address</label><input id="ad" value="Lugbe Road, beside FHA Estate gate" style="height:48px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:15px 'Inter',sans-serif;color:#142B45;background:#fff"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="ar" style="font-size:13px;font-weight:600">Area</label>
+<select id="ar" style="height:48px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:0 12px;font:15px 'Inter',sans-serif;color:#142B45;background:#fff"><option>Lugbe</option><option>Lokogoma</option><option>Trademore</option><option>Wuse</option><option>Garki</option><option>Other area</option></select></div>
+<div style="background:#E9F3F2;border-radius:10px;padding:10px 12px;font-size:12px;line-height:18px;color:#2C4A49;display:flex;gap:8px;align-items:flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#11615E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Pin saved: 8.9786° N, 7.3857° E. Crews use this to find the exact spot.</div>
+<a href="#R6_Submitted" style="margin-top:auto;height:48px;border-radius:10px;background:#167D79;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Submit report</a>
+</div>
+</div>
+</section>
+<section class="screen mobile" id="s-R6_Submitted" hidden>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#fff;color:#142B45;font-family:'Inter',sans-serif;display:flex;flex-direction:column;overflow:hidden;padding:96px 24px 32px;gap:24px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+<div style="width:88px;height:88px;border-radius:50%;background:#E9F3F2;display:flex;align-items:center;justify-content:center"><div style="width:60px;height:60px;border-radius:50%;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div></div>
+<h1 style="margin:0;font-size:28px;line-height:36px;font-weight:700">Report sent</h1>
+<p style="margin:0;font-size:15px;line-height:22px;color:#5B6B7F">Thank you. Your report is saved as <b style="color:#142B45">FW-2042</b> and is waiting for review.</p>
+<span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:#EEF1F5;color:#475569"><i style="width:6px;height:6px;border-radius:50%;background:#475569"></i>Reported</span>
+</div>
+<div style="background:#F5F7FA;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px">
+<div style="font-size:14px;font-weight:700">What happens next</div>
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:50%;background:#142B45;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">1</span><div style="font-size:14px;line-height:20px"><b>An administrator verifies it.</b><br><span style="color:#5B6B7F">Spam and duplicates are removed.</span></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:50%;background:#142B45;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">2</span><div style="font-size:14px;line-height:20px"><b>It is assigned to the right agency.</b><br><span style="color:#5B6B7F">FEMD, AEPB, FCTA or the Fire Service.</span></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:50%;background:#142B45;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">3</span><div style="font-size:14px;line-height:20px"><b>You get an alert at every step.</b><br><span style="color:#5B6B7F">Until it is marked Resolved.</span></div></div>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+<a href="#R8_ReportDetail" style="height:48px;border-radius:10px;background:#167D79;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Track this report</a>
+<a href="#R3_Home" style="height:48px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#142B45;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Back to map</a>
+</div>
+</div>
+</section>
+<section class="screen mobile" id="s-R7_MyReports" hidden>
+<div style="width:390px;height:844px;position:relative;background:#F5F7FA;color:#142B45;font-family:'Inter',sans-serif;overflow:hidden">
+<div style="background:#fff;padding:52px 16px 0;border-bottom:1px solid #E2E8F0">
+<h1 style="margin:0 0 12px;font-size:24px;line-height:32px;font-weight:700">My reports</h1>
+<div style="display:flex;gap:4px">
+<span style="height:44px;padding:0 14px;display:flex;align-items:center;font-size:14px;font-weight:700;color:#11615E;border-bottom:3px solid #167D79">All · 4</span>
+<span style="height:44px;padding:0 14px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#5B6B7F">Open · 3</span>
+<span style="height:44px;padding:0 14px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#5B6B7F">Resolved · 1</span>
+</div>
+</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+
+<a href="#R8_ReportDetail" style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;color:#142B45">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-2042 · Blocked drain</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#ECE9FB;color:#4636A0"><i style="width:6px;height:6px;border-radius:50%;background:#4636A0"></i>Assigned</span></div>
+<div style="font-size:15px;font-weight:600;line-height:22px">Drain blocked beside primary school</div>
+<div style="display:flex;gap:4px"><i style="flex:1;height:4px;border-radius:2px;background:#167D79"></i><i style="flex:1;height:4px;border-radius:2px;background:#167D79"></i><i style="flex:1;height:4px;border-radius:2px;background:#167D79"></i><i style="flex:1;height:4px;border-radius:2px;background:#CBD5E1"></i><i style="flex:1;height:4px;border-radius:2px;background:#CBD5E1"></i></div>
+<div style="font-size:12px;color:#5B6B7F">Lugbe · Updated 20 min ago</div>
+</a>
+
+<a href="#R8_ReportDetail" style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;color:#142B45">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-2019 · Flooding</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E3EEFC;color:#1A57A8"><i style="width:6px;height:6px;border-radius:50%;background:#1A57A8"></i>Verified</span></div>
+<div style="font-size:15px;font-weight:600;line-height:22px">Road flooded at Trademore junction</div>
+<div style="display:flex;gap:4px"><i style="flex:1;height:4px;border-radius:2px;background:#167D79"></i><i style="flex:1;height:4px;border-radius:2px;background:#167D79"></i><i style="flex:1;height:4px;border-radius:2px;background:#CBD5E1"></i><i style="flex:1;height:4px;border-radius:2px;background:#CBD5E1"></i><i style="flex:1;height:4px;border-radius:2px;background:#CBD5E1"></i></div>
+<div style="font-size:12px;color:#5B6B7F">Trademore · Updated yesterday</div>
+</a>
+
+<a href="#R8_ReportDetail" style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;color:#142B45">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-1987 · Drain cover missing</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#EEF1F5;color:#475569"><i style="width:6px;height:6px;border-radius:50%;background:#475569"></i>Reported</span></div>
+<div style="font-size:15px;font-weight:600;line-height:22px">Open drain beside Garki market road</div>
+<div style="display:flex;gap:4px"><i style="flex:1;height:4px;border-radius:2px;background:#167D79"></i><i style="flex:1;height:4px;border-radius:2px;background:#CBD5E1"></i><i style="flex:1;height:4px;border-radius:2px;background:#CBD5E1"></i><i style="flex:1;height:4px;border-radius:2px;background:#CBD5E1"></i><i style="flex:1;height:4px;border-radius:2px;background:#CBD5E1"></i></div>
+<div style="font-size:12px;color:#5B6B7F">Garki · Updated 3 days ago</div>
+</a>
+
+<a href="#R8_ReportDetail" style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;color:#142B45">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-1844 · Blocked drain</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2F4E8;color:#16703A"><i style="width:6px;height:6px;border-radius:50%;background:#16703A"></i>Resolved</span></div>
+<div style="font-size:15px;font-weight:600;line-height:22px">Silt-filled drain on Lokogoma road</div>
+<div style="display:flex;gap:4px"><i style="flex:1;height:4px;border-radius:2px;background:#16703A"></i><i style="flex:1;height:4px;border-radius:2px;background:#16703A"></i><i style="flex:1;height:4px;border-radius:2px;background:#16703A"></i><i style="flex:1;height:4px;border-radius:2px;background:#16703A"></i><i style="flex:1;height:4px;border-radius:2px;background:#16703A"></i></div>
+<div style="font-size:12px;color:#5B6B7F">Lokogoma · Resolved last week</div>
+</a>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:84px"><nav aria-label="Main" style="width:100%;height:84px;box-sizing:border-box;background:#fff;border-top:1px solid #E2E8F0;padding:8px 12px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;font-family:'Inter',sans-serif">
+<a href="#R3_Home" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;min-height:44px;color:#5B6B7F;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Map</a>
+<a href="#R7_MyReports" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;min-height:44px;color:#167D79;font-weight:700;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>My reports</a>
+<a href="#R4_NewReport" style="display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:#167D79;min-height:44px;justify-content:center"><span style="width:44px;height:44px;border-radius:50%;background:#167D79;display:flex;align-items:center;justify-content:center;margin-top:-18px;box-shadow:0 6px 16px rgba(22,125,121,.35)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Report</a>
+<a href="#R9_Notifications" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;min-height:44px;color:#5B6B7F;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Alerts</a>
+</nav></div>
+</div>
+</section>
+<section class="screen mobile" id="s-R8_ReportDetail" hidden>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F5F7FA;color:#142B45;font-family:'Inter',sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div style="background:#fff;padding:48px 8px 8px 8px;display:flex;align-items:center;gap:4px;border-bottom:1px solid #E2E8F0">
+<a href="#R7_MyReports" aria-label="Back to my reports" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#142B45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+<h1 style="margin:0;font-size:18px;line-height:26px;font-weight:700">Report FW-2042</h1>
+</div>
+<div style="flex:1;padding:16px;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden">
+<div style="height:120px;background:#DCE3EA;display:flex;align-items:center;justify-content:center;color:#5B6B7F;gap:8px;font-size:13px;font-weight:500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg>Photo you uploaded</div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#ECE9FB;color:#4636A0"><i style="width:6px;height:6px;border-radius:50%;background:#4636A0"></i>Assigned</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High priority</span></div>
+<div style="font-size:17px;font-weight:700;line-height:24px">Drain blocked beside primary school</div>
+<div style="display:flex;align-items:center;gap:6px;font-size:13px;color:#5B6B7F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Lugbe Road, beside FHA Estate gate</div>
+</div></div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:0">
+<div style="font-size:14px;font-weight:700;margin-bottom:12px">Progress</div>
+
+<div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center"><span style="width:24px;height:24px;border-radius:50%;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><i style="width:2px;flex:1;min-height:20px;background:#167D79"></i></div><div style="padding-bottom:14px"><div style="font-size:14px;font-weight:600">Reported</div><div style="font-size:12px;color:#5B6B7F">Today, 9:12 am · You sent this report</div></div></div>
+<div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center"><span style="width:24px;height:24px;border-radius:50%;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><i style="width:2px;flex:1;min-height:20px;background:#167D79"></i></div><div style="padding-bottom:14px"><div style="font-size:14px;font-weight:600">Verified</div><div style="font-size:12px;color:#5B6B7F">Today, 9:40 am · Confirmed by an administrator</div></div></div>
+<div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center"><span style="width:24px;height:24px;border-radius:50%;border:4px solid #167D79;background:#fff;box-sizing:border-box"></span><i style="width:2px;flex:1;min-height:20px;background:#CBD5E1"></i></div><div style="padding-bottom:14px"><div style="font-size:14px;font-weight:700">Assigned <span style="font-size:12px;color:#11615E;font-weight:600">· current</span></div><div style="font-size:12px;color:#5B6B7F">Today, 10:05 am · FEMD Field Team 2 is on the way</div></div></div>
+<div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center"><span style="width:24px;height:24px;border-radius:50%;border:2px solid #CBD5E1;background:#fff;box-sizing:border-box"></span><i style="width:2px;flex:1;min-height:20px;background:#CBD5E1"></i></div><div style="padding-bottom:14px"><div style="font-size:14px;font-weight:600;color:#5B6B7F">Cleared</div><div style="font-size:12px;color:#5B6B7F">Waiting for the crew's update</div></div></div>
+<div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center"><span style="width:24px;height:24px;border-radius:50%;border:2px solid #CBD5E1;background:#fff;box-sizing:border-box"></span></div><div><div style="font-size:14px;font-weight:600;color:#5B6B7F">Resolved</div><div style="font-size:12px;color:#5B6B7F">You will see the crew's photo evidence here</div></div></div>
+</div>
+
+<a href="#R7_MyReports" style="margin-top:auto;height:48px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#142B45;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Back to my reports</a>
+</div>
+</div>
+</section>
+<section class="screen mobile" id="s-R9_Notifications" hidden>
+<div style="width:390px;height:844px;position:relative;background:#F5F7FA;color:#142B45;font-family:'Inter',sans-serif;overflow:hidden">
+<div style="background:#fff;padding:52px 16px 16px;border-bottom:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center">
+<h1 style="margin:0;font-size:24px;line-height:32px;font-weight:700">Alerts</h1>
+<button style="height:44px;padding:0 4px;border:0;background:transparent;color:#11615E;font:600 14px 'Inter',sans-serif">Mark all read</button>
+</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:12px;font-weight:600;color:#5B6B7F;text-transform:uppercase;letter-spacing:.04em">Today</div>
+
+<a href="#R8_ReportDetail" style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;gap:12px;color:#142B45">
+<span style="width:40px;height:40px;border-radius:50%;background:#ECE9FB;color:#4636A0;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M17 8v6M14 11h6"/></svg></span>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">Report assigned</b><i style="width:8px;height:8px;border-radius:50%;background:#167D79"></i></div><div style="font-size:13px;line-height:19px;color:#3F4F63">FW-2042 was assigned to FEMD Field Team 2.</div><div style="font-size:12px;color:#5B6B7F">20 min ago</div></div>
+</a>
+
+<a href="#R8_ReportDetail" style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;gap:12px;color:#142B45">
+<span style="width:40px;height:40px;border-radius:50%;background:#E3EEFC;color:#1A57A8;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">Report verified</b><i style="width:8px;height:8px;border-radius:50%;background:#167D79"></i></div><div style="font-size:13px;line-height:19px;color:#3F4F63">An administrator confirmed FW-2042 as a real incident.</div><div style="font-size:12px;color:#5B6B7F">1 hour ago</div></div>
+</a>
+
+<div style="font-size:12px;font-weight:600;color:#5B6B7F;text-transform:uppercase;letter-spacing:.04em;margin-top:6px">Earlier</div>
+
+<a href="#R8_ReportDetail" style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;gap:12px;color:#142B45">
+<span style="width:40px;height:40px;border-radius:50%;background:#E2F4E8;color:#16703A;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:14px">Report resolved</b><div style="font-size:13px;line-height:19px;color:#3F4F63">FW-1844 on Lokogoma road is resolved. See the crew's photo.</div><div style="font-size:12px;color:#5B6B7F">Last week</div></div>
+</a>
+
+<a href="#R8_ReportDetail" style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;gap:12px;color:#142B45">
+<span style="width:40px;height:40px;border-radius:50%;background:#FFF2D6;color:#8F5200;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:14px">Flooding near you</b><div style="font-size:13px;line-height:19px;color:#3F4F63">5 reports were made around Lugbe in the last hour.</div><div style="font-size:12px;color:#5B6B7F">Last week</div></div>
+</a>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:84px"><nav aria-label="Main" style="width:100%;height:84px;box-sizing:border-box;background:#fff;border-top:1px solid #E2E8F0;padding:8px 12px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;font-family:'Inter',sans-serif">
+<a href="#R3_Home" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;min-height:44px;color:#5B6B7F;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Map</a>
+<a href="#R7_MyReports" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;min-height:44px;color:#5B6B7F;font-weight:500;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>My reports</a>
+<a href="#R4_NewReport" style="display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:#167D79;min-height:44px;justify-content:center"><span style="width:44px;height:44px;border-radius:50%;background:#167D79;display:flex;align-items:center;justify-content:center;margin-top:-18px;box-shadow:0 6px 16px rgba(22,125,121,.35)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Report</a>
+<a href="#R9_Notifications" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;min-height:44px;color:#167D79;font-weight:700;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Alerts</a>
+</nav></div>
+</div>
+</section>
+<section class="screen desktop" id="s-S1_StaffLogin" hidden>
+<div style="width:100%;min-height:900px;display:flex;flex-wrap:wrap;font-family:'Inter',sans-serif;color:#142B45;background:#fff">
+<div style="flex:1 1 480px;min-height:420px;background:#142B45;color:#fff;padding:64px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:48px">
+<div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:12px;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><span style="font-size:20px;font-weight:700">FloodWatch Abuja</span></div>
+<div style="display:flex;flex-direction:column;gap:20px;max-width:520px">
+<h1 style="margin:0;font-size:40px;line-height:48px;font-weight:700">One shared view of every flood and blocked drain.</h1>
+<p style="margin:0;font-size:17px;line-height:26px;color:#D5DEE9">Review resident reports, send them to the right agency, and track each one until it is resolved.</p>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:600">
+<span style="padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1)">FEMD</span><span style="padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1)">AEPB</span><span style="padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1)">FCTA Development Control</span><span style="padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1)">Fire Service</span>
+</div>
+</div>
+<div style="flex:1 1 480px;padding:64px;box-sizing:border-box;display:flex;align-items:center;justify-content:center">
+<div style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:20px">
+<div><h2 style="margin:0;font-size:28px;line-height:36px;font-weight:700">Staff log in</h2><p style="margin:6px 0 0;font-size:15px;line-height:22px;color:#5B6B7F">For administrators and government officials. Residents use the mobile app.</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="se" style="font-size:13px;font-weight:600">Work email</label><input id="se" type="email" placeholder="name@agency.gov.ng" style="height:48px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:15px 'Inter',sans-serif;color:#142B45"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="sp" style="font-size:13px;font-weight:600">Password</label><input id="sp" type="password" placeholder="Enter your password" style="height:48px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:15px 'Inter',sans-serif;color:#142B45"></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<a href="#A1_Overview" style="height:48px;border-radius:10px;background:#167D79;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Log in as Administrator</a>
+<a href="#G1_MyTasks" style="height:48px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#142B45;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">Log in as Government Official</a>
+<span style="font-size:12px;color:#5B6B7F;line-height:18px">In the finished product, one log in opens the right workspace for your role. Two buttons are shown here so you can preview both.</span>
+</div>
+<a href="#R1_Login" style="font-size:13px;font-weight:600;color:#11615E;min-height:44px;display:flex;align-items:center">Are you a resident? Go to the resident app</a>
+</div>
+</div>
+</div>
+</section>
+<section class="screen desktop" id="s-A1_Overview" hidden>
+<div style="width:100%;min-height:900px;display:flex;flex-wrap:wrap;background:#F5F7FA;font-family:'Inter',sans-serif;color:#142B45">
+<div style="flex:0 0 240px;display:flex"><nav aria-label="Admin" style="width:240px;height:100%;min-height:900px;box-sizing:border-box;background:#142B45;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px;font-family:'Inter',sans-serif">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+<div style="width:36px;height:36px;border-radius:10px;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+<div><div style="font-size:16px;font-weight:700;line-height:20px">FloodWatch</div><div style="font-size:12px;color:#B8C4D4;line-height:16px">Abuja · Administrator</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<a href="#A1_Overview" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;background:#167D79;color:#fff;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+<a href="#A2_LiveMap" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Live Map</a>
+<a href="#A3_Reports" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Reports</a>
+<a href="#A5_Teams" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.6 3.5 2.6 3.5 5.5"/></svg>Response Teams</a>
+<a href="#A6_Analytics" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</a>
+<a href="#" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:14px;font-size:12px;line-height:18px;color:#D5DEE9"><b style="color:#fff;display:block;font-size:13px">37 reports waiting</b>New reports need verification before they can be assigned.</div>
+<a href="#S1_StaffLogin" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;color:#B8C4D4;font-size:14px;font-weight:500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v16h5M16 8l4 4-4 4M20 12H9"/></svg>Log out</a>
+</div>
+</nav></div>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:24px">
+
+<header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="flex:1 1 240px"><h1 style="margin:0;font-size:26px;line-height:34px;font-weight:700">Overview</h1><div style="font-size:13px;color:#5B6B7F">Tuesday, 17 November 2026 · All Abuja districts</div></div>
+<div style="height:44px;width:280px;max-width:100%;box-sizing:border-box;background:#fff;border:1px solid #E2E8F0;border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#142B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><label for="sq" style="position:absolute;left:-9999px">Search reports</label><input id="sq" placeholder="Search reports or streets" style="border:0;outline:0;background:transparent;flex:1;min-width:0;font:14px 'Inter',sans-serif;color:#142B45"></div>
+<button aria-label="Notifications, 3 new" style="position:relative;width:44px;height:44px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;color:#142B45;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><i style="position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#D92D20;border:2px solid #fff"></i></button>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:44px;border-radius:50%;background:#167D79;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">AD</span><div style="font-size:13px;line-height:18px"><b style="display:block">Administrator</b><span style="color:#5B6B7F">Control room</span></div></div>
+</header>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#5B6B7F;font-weight:500">Total reports</span><span style="font-size:32px;line-height:38px;font-weight:700">248</span><span style="font-size:12px;color:#5B6B7F">+18 in the last 24 hours</span></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#5B6B7F;font-weight:500">Awaiting verification</span><span style="font-size:32px;line-height:38px;font-weight:700;color:#B42318">37</span><span style="font-size:12px;color:#5B6B7F">11 marked high priority</span></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#5B6B7F;font-weight:500">Assigned, in progress</span><span style="font-size:32px;line-height:38px;font-weight:700;color:#4636A0">54</span><span style="font-size:12px;color:#5B6B7F">Across 4 agencies</span></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#5B6B7F;font-weight:500">Resolved</span><span style="font-size:32px;line-height:38px;font-weight:700;color:#16703A">129</span><span style="font-size:12px;color:#5B6B7F">Avg. 2.4 days to resolve</span></div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:2 1 520px;min-width:0;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:18px;font-weight:700">Needs verification</h2><a href="#A3_Reports" style="font-size:13px;font-weight:600;color:#11615E;min-height:44px;display:flex;align-items:center">View all reports</a></div>
+<div style="overflow-x:auto"><div style="min-width:520px;display:flex;flex-direction:column">
+<div style="display:grid;grid-template-columns:90px 1fr 110px 90px;gap:12px;padding:8px 0;font-size:12px;font-weight:600;color:#5B6B7F;border-bottom:1px solid #E2E8F0"><span>ID</span><span>Report</span><span>Priority</span><span>Age</span></div>
+<a href="#A4_ReportReview" style="display:grid;grid-template-columns:90px 1fr 110px 90px;gap:12px;padding:12px 0;align-items:center;border-bottom:1px solid #EEF1F5;color:#142B45;font-size:14px"><span style="color:#5B6B7F;font-weight:500">FW-2042</span><span><b style="font-weight:600">Drain blocked beside primary school</b><br><span style="font-size:12px;color:#5B6B7F">Lugbe</span></span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High</span></span><span style="color:#5B6B7F">12 min</span></a>
+<a href="#A4_ReportReview" style="display:grid;grid-template-columns:90px 1fr 110px 90px;gap:12px;padding:12px 0;align-items:center;border-bottom:1px solid #EEF1F5;color:#142B45;font-size:14px"><span style="color:#5B6B7F;font-weight:500">FW-2041</span><span><b style="font-weight:600">Flooded road near clinic</b><br><span style="font-size:12px;color:#5B6B7F">Wuse Zone 4</span></span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High</span></span><span style="color:#5B6B7F">25 min</span></a>
+<a href="#A4_ReportReview" style="display:grid;grid-template-columns:90px 1fr 110px 90px;gap:12px;padding:12px 0;align-items:center;border-bottom:1px solid #EEF1F5;color:#142B45;font-size:14px"><span style="color:#5B6B7F;font-weight:500">FW-2039</span><span><b style="font-weight:600">Missing drain cover on market road</b><br><span style="font-size:12px;color:#5B6B7F">Garki Area 11</span></span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FFF2D6;color:#8F5200"><i style="width:6px;height:6px;border-radius:50%;background:#8F5200"></i>Medium</span></span><span style="color:#5B6B7F">1 hr</span></a>
+<a href="#A4_ReportReview" style="display:grid;grid-template-columns:90px 1fr 110px 90px;gap:12px;padding:12px 0;align-items:center;border-bottom:1px solid #EEF1F5;color:#142B45;font-size:14px"><span style="color:#5B6B7F;font-weight:500">FW-2036</span><span><b style="font-weight:600">Silt blocking estate drain</b><br><span style="font-size:12px;color:#5B6B7F">Trademore</span></span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FFF2D6;color:#8F5200"><i style="width:6px;height:6px;border-radius:50%;background:#8F5200"></i>Medium</span></span><span style="color:#5B6B7F">2 hrs</span></a>
+<a href="#A4_ReportReview" style="display:grid;grid-template-columns:90px 1fr 110px 90px;gap:12px;padding:12px 0;align-items:center;color:#142B45;font-size:14px"><span style="color:#5B6B7F;font-weight:500">FW-2033</span><span><b style="font-weight:600">Standing water on side street</b><br><span style="font-size:12px;color:#5B6B7F">Lokogoma</span></span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2F4E8;color:#16703A"><i style="width:6px;height:6px;border-radius:50%;background:#16703A"></i>Low</span></span><span style="color:#5B6B7F">3 hrs</span></a>
+</div></div>
+</div>
+
+<div style="flex:1 1 300px;min-width:0;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:18px;font-weight:700">Hotspots this week</h2>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><b style="font-weight:600">Lugbe</b><span style="color:#5B6B7F">64 reports</span></div><div style="height:8px;border-radius:4px;background:#EEF1F5"><div style="width:100%;height:8px;border-radius:4px;background:#D92D20"></div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><b style="font-weight:600">Lokogoma</b><span style="color:#5B6B7F">51 reports</span></div><div style="height:8px;border-radius:4px;background:#EEF1F5"><div style="width:80%;height:8px;border-radius:4px;background:#D92D20"></div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><b style="font-weight:600">Trademore</b><span style="color:#5B6B7F">38 reports</span></div><div style="height:8px;border-radius:4px;background:#EEF1F5"><div style="width:59%;height:8px;border-radius:4px;background:#F59E0B"></div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><b style="font-weight:600">Wuse</b><span style="color:#5B6B7F">29 reports</span></div><div style="height:8px;border-radius:4px;background:#EEF1F5"><div style="width:45%;height:8px;border-radius:4px;background:#F59E0B"></div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><b style="font-weight:600">Garki</b><span style="color:#5B6B7F">22 reports</span></div><div style="height:8px;border-radius:4px;background:#EEF1F5"><div style="width:34%;height:8px;border-radius:4px;background:#16A34A"></div></div></div>
+<a href="#A2_LiveMap" style="height:44px;border-radius:10px;border:1px solid #CBD5E1;color:#142B45;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:4px">Open live map</a>
+</div>
+</section>
+</main>
+</div>
+</section>
+<section class="screen desktop" id="s-A2_LiveMap" hidden>
+<div style="width:100%;min-height:900px;display:flex;flex-wrap:wrap;background:#F5F7FA;font-family:'Inter',sans-serif;color:#142B45">
+<div style="flex:0 0 240px;display:flex"><nav aria-label="Admin" style="width:240px;height:100%;min-height:900px;box-sizing:border-box;background:#142B45;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px;font-family:'Inter',sans-serif">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+<div style="width:36px;height:36px;border-radius:10px;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+<div><div style="font-size:16px;font-weight:700;line-height:20px">FloodWatch</div><div style="font-size:12px;color:#B8C4D4;line-height:16px">Abuja · Administrator</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<a href="#A1_Overview" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+<a href="#A2_LiveMap" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;background:#167D79;color:#fff;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Live Map</a>
+<a href="#A3_Reports" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Reports</a>
+<a href="#A5_Teams" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.6 3.5 2.6 3.5 5.5"/></svg>Response Teams</a>
+<a href="#A6_Analytics" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</a>
+<a href="#" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:14px;font-size:12px;line-height:18px;color:#D5DEE9"><b style="color:#fff;display:block;font-size:13px">37 reports waiting</b>New reports need verification before they can be assigned.</div>
+<a href="#S1_StaffLogin" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;color:#B8C4D4;font-size:14px;font-weight:500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v16h5M16 8l4 4-4 4M20 12H9"/></svg>Log out</a>
+</div>
+</nav></div>
+<main style="flex:999 1 560px;min-width:0;position:relative;min-height:900px;overflow:hidden;background:#EEF1EA">
+<div style="position:absolute;inset:0"><div style="width:100%;height:100%;position:relative;overflow:hidden;background:#EEF1EA">
+<svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="position:absolute;inset:0;display:block" aria-hidden="true">
+<rect width="800" height="800" fill="#EEF1EA"/>
+<path d="M-20 560 C120 520 220 600 360 560 S620 470 820 520 L820 640 C640 600 520 690 360 660 S100 650 -20 680z" fill="#CFE3F0"/>
+<path d="M520 60h200v150H520z" fill="#DCE9D3"/>
+<path d="M60 90h180v120H60z" fill="#DCE9D3"/>
+<g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round">
+<path d="M-20 300 L820 270"/><path d="M-20 420 L820 440"/><path d="M-20 130 L820 160"/><path d="M-20 740 L820 720"/>
+<path d="M260 -20 L290 820"/><path d="M500 -20 L470 820"/><path d="M700 -20 L720 820"/><path d="M90 -20 L70 820"/>
+</g>
+<g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M-20 220 L820 210"/><path d="M-20 360 L820 350"/><path d="M-20 500 L820 490"/><path d="M-20 620 L820 610"/>
+<path d="M170 -20 L180 820"/><path d="M380 -20 L370 820"/><path d="M600 -20 L610 820"/><path d="M790 -20 L800 820"/>
+</g>
+<g stroke="#D9DED3" stroke-width="1.5" fill="none">
+<path d="M-20 300 L820 270"/><path d="M-20 420 L820 440"/><path d="M260 -20 L290 820"/><path d="M500 -20 L470 820"/>
+</g>
+<g fill="#E1E5DC">
+<rect x="296" y="316" width="52" height="34" rx="3"/><rect x="396" y="236" width="60" height="40" rx="3"/><rect x="520" y="316" width="64" height="40" rx="3"/><rect x="110" y="236" width="50" height="38" rx="3"/><rect x="620" y="376" width="56" height="40" rx="3"/><rect x="196" y="446" width="58" height="36" rx="3"/><rect x="396" y="446" width="66" height="34" rx="3"/><rect x="520" y="146" width="40" height="30" rx="3"/>
+</g>
+</svg>
+</div></div>
+
+<!-- pins -->
+<div style="position:absolute;left:120px;top:250px;width:22px;height:22px;border-radius:50%;background:#16A34A;border:3px solid #fff;box-shadow:0 2px 6px rgba(20,43,69,.3)"></div>
+<div style="position:absolute;left:520px;top:180px;width:22px;height:22px;border-radius:50%;background:#F59E0B;border:3px solid #fff;box-shadow:0 2px 6px rgba(20,43,69,.3)"></div>
+<div style="position:absolute;left:300px;top:470px;width:22px;height:22px;border-radius:50%;background:#F59E0B;border:3px solid #fff;box-shadow:0 2px 6px rgba(20,43,69,.3)"></div>
+<div style="position:absolute;left:640px;top:520px;width:22px;height:22px;border-radius:50%;background:#16A34A;border:3px solid #fff;box-shadow:0 2px 6px rgba(20,43,69,.3)"></div>
+<div style="position:absolute;left:210px;top:620px;width:22px;height:22px;border-radius:50%;background:#D92D20;border:3px solid #fff;box-shadow:0 2px 6px rgba(20,43,69,.3)"></div>
+<div style="position:absolute;left:440px;top:330px;width:56px;height:56px;border-radius:50%;background:#D92D20;border:3px solid #fff;box-shadow:0 0 0 12px rgba(217,45,32,.18);color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center">12</div>
+<div style="position:absolute;left:150px;top:380px;width:46px;height:46px;border-radius:50%;background:#F59E0B;border:3px solid #fff;box-shadow:0 0 0 10px rgba(245,158,11,.2);color:#142B45;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center">7</div>
+<div style="position:absolute;left:566px;top:640px;width:28px;height:28px;border-radius:50%;background:#D92D20;border:4px solid #fff;box-shadow:0 0 0 3px #142B45,0 3px 8px rgba(20,43,69,.35)"></div>
+
+<!-- filter bar -->
+<div style="position:absolute;left:24px;top:24px;right:400px;display:flex;gap:8px;flex-wrap:wrap">
+<span style="height:44px;padding:0 16px;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(20,43,69,.14);font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px">Status: All<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+<span style="height:44px;padding:0 16px;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(20,43,69,.14);font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px">Priority: High + Medium<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+<span style="height:44px;padding:0 16px;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(20,43,69,.14);font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px">Last 7 days<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+</div>
+
+<!-- legend -->
+<div style="position:absolute;left:24px;bottom:24px;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(20,43,69,.14);padding:12px 16px;display:flex;gap:16px;flex-wrap:wrap;font-size:12px;font-weight:500">
+<span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:50%;background:#D92D20"></i>High</span>
+<span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:50%;background:#F59E0B"></i>Medium</span>
+<span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:50%;background:#16A34A"></i>Low / resolved</span>
+<span style="display:flex;align-items:center;gap:6px"><i style="width:18px;height:18px;border-radius:50%;background:rgba(217,45,32,.25);border:2px solid #D92D20"></i>Hotspot (cluster)</span>
+</div>
+
+<!-- right panel -->
+<aside style="position:absolute;right:24px;top:24px;bottom:24px;width:360px;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(20,43,69,.16);display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:18px 20px;border-bottom:1px solid #E2E8F0"><h1 style="margin:0;font-size:18px;font-weight:700">Priority queue</h1><div style="font-size:12px;color:#5B6B7F;margin-top:2px">Ranked by severity and nearness to schools, hospitals and busy roads</div></div>
+<div style="flex:1;overflow:hidden;display:flex;flex-direction:column">
+<a href="#A4_ReportReview" style="padding:14px 20px;background:#E9F3F2;display:flex;flex-direction:column;gap:6px;color:#142B45;border-bottom:1px solid #E2E8F0"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-2042 · Lugbe</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High</span></div><b style="font-size:14px;font-weight:600;line-height:20px">Drain blocked beside primary school</b><span style="font-size:12px;color:#5B6B7F">Near: school (80 m) · Reported</span></a>
+<a href="#A4_ReportReview" style="padding:14px 20px;display:flex;flex-direction:column;gap:6px;color:#142B45;border-bottom:1px solid #E2E8F0"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-2041 · Wuse Zone 4</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High</span></div><b style="font-size:14px;font-weight:600;line-height:20px">Flooded road near clinic</b><span style="font-size:12px;color:#5B6B7F">Near: clinic (120 m) · Reported</span></a>
+<a href="#A4_ReportReview" style="padding:14px 20px;display:flex;flex-direction:column;gap:6px;color:#142B45;border-bottom:1px solid #E2E8F0"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-2027 · Lokogoma</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High</span></div><b style="font-size:14px;font-weight:600;line-height:20px">Repeat blockage on main road drain</b><span style="font-size:12px;color:#5B6B7F">Busy road · Verified</span></a>
+<a href="#A4_ReportReview" style="padding:14px 20px;display:flex;flex-direction:column;gap:6px;color:#142B45;border-bottom:1px solid #E2E8F0"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-2039 · Garki Area 11</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FFF2D6;color:#8F5200"><i style="width:6px;height:6px;border-radius:50%;background:#8F5200"></i>Medium</span></div><b style="font-size:14px;font-weight:600;line-height:20px">Missing drain cover on market road</b><span style="font-size:12px;color:#5B6B7F">Busy road · Reported</span></a>
+<a href="#A4_ReportReview" style="padding:14px 20px;display:flex;flex-direction:column;gap:6px;color:#142B45"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-2036 · Trademore</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FFF2D6;color:#8F5200"><i style="width:6px;height:6px;border-radius:50%;background:#8F5200"></i>Medium</span></div><b style="font-size:14px;font-weight:600;line-height:20px">Silt blocking estate drain</b><span style="font-size:12px;color:#5B6B7F">Residential · Verified</span></a>
+</div>
+<div style="padding:16px 20px;border-top:1px solid #E2E8F0"><a href="#A4_ReportReview" style="height:44px;border-radius:10px;background:#167D79;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center">Open selected report</a></div>
+</aside>
+</main>
+</div>
+</section>
+<section class="screen desktop" id="s-A3_Reports" hidden>
+<div style="width:100%;min-height:900px;display:flex;flex-wrap:wrap;background:#F5F7FA;font-family:'Inter',sans-serif;color:#142B45">
+<div style="flex:0 0 240px;display:flex"><nav aria-label="Admin" style="width:240px;height:100%;min-height:900px;box-sizing:border-box;background:#142B45;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px;font-family:'Inter',sans-serif">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+<div style="width:36px;height:36px;border-radius:10px;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+<div><div style="font-size:16px;font-weight:700;line-height:20px">FloodWatch</div><div style="font-size:12px;color:#B8C4D4;line-height:16px">Abuja · Administrator</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<a href="#A1_Overview" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+<a href="#A2_LiveMap" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Live Map</a>
+<a href="#A3_Reports" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;background:#167D79;color:#fff;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Reports</a>
+<a href="#A5_Teams" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.6 3.5 2.6 3.5 5.5"/></svg>Response Teams</a>
+<a href="#A6_Analytics" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</a>
+<a href="#" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:14px;font-size:12px;line-height:18px;color:#D5DEE9"><b style="color:#fff;display:block;font-size:13px">37 reports waiting</b>New reports need verification before they can be assigned.</div>
+<a href="#S1_StaffLogin" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;color:#B8C4D4;font-size:14px;font-weight:500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v16h5M16 8l4 4-4 4M20 12H9"/></svg>Log out</a>
+</div>
+</nav></div>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="flex:1 1 240px"><h1 style="margin:0;font-size:26px;line-height:34px;font-weight:700">Reports</h1><div style="font-size:13px;color:#5B6B7F">Review, verify and assign incoming reports</div></div>
+<div style="height:44px;width:300px;max-width:100%;box-sizing:border-box;background:#fff;border:1px solid #E2E8F0;border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#142B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><label for="rq" style="position:absolute;left:-9999px">Search reports</label><input id="rq" placeholder="Search ID, street or area" style="border:0;outline:0;background:transparent;flex:1;min-width:0;font:14px 'Inter',sans-serif;color:#142B45"></div>
+<button style="height:44px;padding:0 16px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#142B45;font:600 14px 'Inter',sans-serif">Filters</button>
+</header>
+
+<div style="display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid #E2E8F0">
+<span style="height:44px;padding:0 14px;display:flex;align-items:center;font-size:14px;font-weight:700;color:#11615E;border-bottom:3px solid #167D79">Needs review · 37</span>
+<span style="height:44px;padding:0 14px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#5B6B7F">Verified · 22</span>
+<span style="height:44px;padding:0 14px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#5B6B7F">Assigned · 54</span>
+<span style="height:44px;padding:0 14px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#5B6B7F">Cleared · 6</span>
+<span style="height:44px;padding:0 14px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#5B6B7F">Resolved · 129</span>
+<span style="height:44px;padding:0 14px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#5B6B7F">Rejected · 8</span>
+</div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow-x:auto">
+<div style="min-width:880px">
+<div style="display:grid;grid-template-columns:90px minmax(200px,1fr) 120px 100px 120px 130px 80px;gap:12px;padding:12px 20px;font-size:12px;font-weight:600;color:#5B6B7F;border-bottom:1px solid #E2E8F0;background:#FAFBFC"><span>ID</span><span>Report</span><span>Area</span><span>Priority</span><span>Status</span><span>Type</span><span>Age</span></div>
+
+<a href="#A4_ReportReview" style="display:grid;grid-template-columns:90px minmax(200px,1fr) 120px 100px 120px 130px 80px;gap:12px;padding:14px 20px;align-items:center;border-bottom:1px solid #EEF1F5;color:#142B45;font-size:14px;background:#E9F3F2"><span style="color:#5B6B7F;font-weight:500">FW-2042</span><b style="font-weight:600">Drain blocked beside primary school</b><span>Lugbe</span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High</span></span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#EEF1F5;color:#475569"><i style="width:6px;height:6px;border-radius:50%;background:#475569"></i>Reported</span></span><span style="color:#5B6B7F">Blocked drain</span><span style="color:#5B6B7F">12 min</span></a>
+<a href="#A4_ReportReview" style="display:grid;grid-template-columns:90px minmax(200px,1fr) 120px 100px 120px 130px 80px;gap:12px;padding:14px 20px;align-items:center;border-bottom:1px solid #EEF1F5;color:#142B45;font-size:14px"><span style="color:#5B6B7F;font-weight:500">FW-2041</span><b style="font-weight:600">Flooded road near clinic</b><span>Wuse Zone 4</span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High</span></span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#EEF1F5;color:#475569"><i style="width:6px;height:6px;border-radius:50%;background:#475569"></i>Reported</span></span><span style="color:#5B6B7F">Flooding</span><span style="color:#5B6B7F">25 min</span></a>
+<a href="#A4_ReportReview" style="display:grid;grid-template-columns:90px minmax(200px,1fr) 120px 100px 120px 130px 80px;gap:12px;padding:14px 20px;align-items:center;border-bottom:1px solid #EEF1F5;color:#142B45;font-size:14px"><span style="color:#5B6B7F;font-weight:500">FW-2039</span><b style="font-weight:600">Missing drain cover on market road</b><span>Garki Area 11</span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FFF2D6;color:#8F5200"><i style="width:6px;height:6px;border-radius:50%;background:#8F5200"></i>Medium</span></span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#EEF1F5;color:#475569"><i style="width:6px;height:6px;border-radius:50%;background:#475569"></i>Reported</span></span><span style="color:#5B6B7F">Cover missing</span><span style="color:#5B6B7F">1 hr</span></a>
+<a href="#A4_ReportReview" style="display:grid;grid-template-columns:90px minmax(200px,1fr) 120px 100px 120px 130px 80px;gap:12px;padding:14px 20px;align-items:center;border-bottom:1px solid #EEF1F5;color:#142B45;font-size:14px"><span style="color:#5B6B7F;font-weight:500">FW-2036</span><b style="font-weight:600">Silt blocking estate drain</b><span>Trademore</span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FFF2D6;color:#8F5200"><i style="width:6px;height:6px;border-radius:50%;background:#8F5200"></i>Medium</span></span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#EEF1F5;color:#475569"><i style="width:6px;height:6px;border-radius:50%;background:#475569"></i>Reported</span></span><span style="color:#5B6B7F">Blocked drain</span><span style="color:#5B6B7F">2 hrs</span></a>
+<a href="#A4_ReportReview" style="display:grid;grid-template-columns:90px minmax(200px,1fr) 120px 100px 120px 130px 80px;gap:12px;padding:14px 20px;align-items:center;border-bottom:1px solid #EEF1F5;color:#142B45;font-size:14px"><span style="color:#5B6B7F;font-weight:500">FW-2033</span><b style="font-weight:600">Standing water on side street</b><span>Lokogoma</span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2F4E8;color:#16703A"><i style="width:6px;height:6px;border-radius:50%;background:#16703A"></i>Low</span></span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#EEF1F5;color:#475569"><i style="width:6px;height:6px;border-radius:50%;background:#475569"></i>Reported</span></span><span style="color:#5B6B7F">Flooding</span><span style="color:#5B6B7F">3 hrs</span></a>
+<a href="#A4_ReportReview" style="display:grid;grid-template-columns:90px minmax(200px,1fr) 120px 100px 120px 130px 80px;gap:12px;padding:14px 20px;align-items:center;border-bottom:1px solid #EEF1F5;color:#142B45;font-size:14px"><span style="color:#5B6B7F;font-weight:500">FW-2030</span><b style="font-weight:600">Overflowing drain near petrol station</b><span>Garki</span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FFF2D6;color:#8F5200"><i style="width:6px;height:6px;border-radius:50%;background:#8F5200"></i>Medium</span></span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#EEF1F5;color:#475569"><i style="width:6px;height:6px;border-radius:50%;background:#475569"></i>Reported</span></span><span style="color:#5B6B7F">Blocked drain</span><span style="color:#5B6B7F">4 hrs</span></a>
+<a href="#A4_ReportReview" style="display:grid;grid-template-columns:90px minmax(200px,1fr) 120px 100px 120px 130px 80px;gap:12px;padding:14px 20px;align-items:center;color:#142B45;font-size:14px"><span style="color:#5B6B7F;font-weight:500">FW-2028</span><b style="font-weight:600">Water entering compound gate</b><span>Lugbe</span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2F4E8;color:#16703A"><i style="width:6px;height:6px;border-radius:50%;background:#16703A"></i>Low</span></span><span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#EEF1F5;color:#475569"><i style="width:6px;height:6px;border-radius:50%;background:#475569"></i>Reported</span></span><span style="color:#5B6B7F">Flooding</span><span style="color:#5B6B7F">5 hrs</span></a>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#5B6B7F;flex-wrap:wrap;gap:8px"><span>Showing 7 of 37 reports needing review</span><span style="display:flex;gap:8px"><button style="height:44px;padding:0 16px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#142B45;font:600 14px 'Inter',sans-serif">Previous</button><button style="height:44px;padding:0 16px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#142B45;font:600 14px 'Inter',sans-serif">Next</button></span></div>
+</main>
+</div>
+</section>
+<section class="screen desktop" id="s-A4_ReportReview" hidden>
+<div style="width:100%;min-height:900px;display:flex;flex-wrap:wrap;background:#F5F7FA;font-family:'Inter',sans-serif;color:#142B45">
+<div style="flex:0 0 240px;display:flex"><nav aria-label="Admin" style="width:240px;height:100%;min-height:900px;box-sizing:border-box;background:#142B45;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px;font-family:'Inter',sans-serif">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+<div style="width:36px;height:36px;border-radius:10px;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+<div><div style="font-size:16px;font-weight:700;line-height:20px">FloodWatch</div><div style="font-size:12px;color:#B8C4D4;line-height:16px">Abuja · Administrator</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<a href="#A1_Overview" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+<a href="#A2_LiveMap" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Live Map</a>
+<a href="#A3_Reports" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;background:#167D79;color:#fff;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Reports</a>
+<a href="#A5_Teams" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.6 3.5 2.6 3.5 5.5"/></svg>Response Teams</a>
+<a href="#A6_Analytics" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</a>
+<a href="#" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:14px;font-size:12px;line-height:18px;color:#D5DEE9"><b style="color:#fff;display:block;font-size:13px">37 reports waiting</b>New reports need verification before they can be assigned.</div>
+<a href="#S1_StaffLogin" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;color:#B8C4D4;font-size:14px;font-weight:500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v16h5M16 8l4 4-4 4M20 12H9"/></svg>Log out</a>
+</div>
+</nav></div>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<a href="#A3_Reports" aria-label="Back to reports" style="width:44px;height:44px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;display:flex;align-items:center;justify-content:center;color:#142B45"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+<div style="flex:1 1 300px"><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:700">FW-2042 · Drain blocked beside primary school</h1><div style="font-size:13px;color:#5B6B7F">Submitted today, 9:12 am by Amina Yusuf</div></div>
+<span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:#EEF1F5;color:#475569"><i style="width:6px;height:6px;border-radius:50%;background:#475569"></i>Reported</span>
+<span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High priority</span>
+</header>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<section style="flex:3 1 460px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:16px;font-weight:700">Evidence from the resident</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<div style="height:170px;border-radius:12px;background:#DCE3EA;display:flex;align-items:center;justify-content:center;gap:8px;color:#5B6B7F;font-size:13px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg>Photo 1 of 2</div>
+<div style="height:170px;border-radius:12px;background:#DCE3EA;display:flex;align-items:center;justify-content:center;gap:8px;color:#5B6B7F;font-size:13px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg>Photo 2 of 2</div>
+</div>
+<p style="margin:0;font-size:14px;line-height:22px">"Water is overflowing onto the road after the drain filled with silt. Children walk through it to reach the school gate."</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;border-top:1px solid #EEF1F5;padding-top:16px">
+<div><div style="font-size:12px;color:#5B6B7F">Type</div><div style="font-size:14px;font-weight:600">Blocked drain</div></div>
+<div><div style="font-size:12px;color:#5B6B7F">Severity (resident)</div><div style="font-size:14px;font-weight:600">High — not passable</div></div>
+<div><div style="font-size:12px;color:#5B6B7F">Area</div><div style="font-size:14px;font-weight:600">Lugbe</div></div>
+<div><div style="font-size:12px;color:#5B6B7F">Address</div><div style="font-size:14px;font-weight:600">Lugbe Road, beside FHA Estate gate</div></div>
+<div><div style="font-size:12px;color:#5B6B7F">Coordinates</div><div style="font-size:14px;font-weight:600">8.9786° N, 7.3857° E</div></div>
+<div><div style="font-size:12px;color:#5B6B7F">Contact</div><div style="font-size:14px;font-weight:600">Amina Yusuf · 080 0000 0000</div></div>
+</div>
+</div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px;font-weight:700">Why it ranks High</h2>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:20px">
+<div style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#167D79" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="m5 12 5 5 9-10"/></svg>Resident rated severity High</div>
+<div style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#167D79" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="m5 12 5 5 9-10"/></svg>A primary school is 80 m away</div>
+<div style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#167D79" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="m5 12 5 5 9-10"/></svg>On a busy road and inside the Lugbe hotspot</div>
+<div style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8F5200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span><b style="font-weight:600">2 similar reports</b> within 100 m. Check for duplicates before verifying.</span></div>
+</div></div>
+</section>
+
+<aside style="flex:2 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:16px;font-weight:700">1 · Verify</h2>
+<div style="font-size:13px;color:#5B6B7F;line-height:19px">Confirm the incident is real and not a duplicate.</div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600">Priority (you can adjust)</span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="height:44px;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600">Low</div>
+<div style="height:44px;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600">Medium</div>
+<div style="height:44px;box-sizing:border-box;border:2px solid #B42318;background:#FDECEA;color:#B42318;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">High</div>
+</div></div>
+<div style="display:flex;gap:10px"><button style="flex:1;height:44px;border-radius:10px;border:0;background:#167D79;color:#fff;font:600 14px 'Inter',sans-serif">Verify incident</button><button style="flex:1;height:44px;border-radius:10px;border:1px solid #F2B8B2;background:#fff;color:#B42318;font:600 14px 'Inter',sans-serif">Reject</button></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="rj" style="font-size:13px;font-weight:600">If rejecting, reason</label><select id="rj" style="height:44px;border:1px solid #CBD5E1;border-radius:10px;padding:0 12px;font:14px 'Inter',sans-serif;color:#142B45;background:#fff"><option>Spam</option><option>Duplicate of another report</option><option>Not a flood or drainage issue</option></select></div>
+</div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:16px;font-weight:700">2 · Assign</h2>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="dp" style="font-size:13px;font-weight:600">Department</label><select id="dp" style="height:44px;border:1px solid #CBD5E1;border-radius:10px;padding:0 12px;font:14px 'Inter',sans-serif;color:#142B45;background:#fff"><option>FEMD — Flood and Emergency Management</option><option>AEPB — Environmental Protection Board</option><option>FCTA Development Control</option><option>Fire Service</option></select></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="of" style="font-size:13px;font-weight:600">Government official</label><select id="of" style="height:44px;border:1px solid #CBD5E1;border-radius:10px;padding:0 12px;font:14px 'Inter',sans-serif;color:#142B45;background:#fff"><option>FEMD Field Team 2 (3 open tasks)</option><option>FEMD Field Team 1 (6 open tasks)</option></select></div>
+<a href="#A3_Reports" style="height:44px;border-radius:10px;background:#142B45;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center">Assign report</a>
+<div style="font-size:12px;color:#5B6B7F;line-height:18px">The resident is notified when the report is verified and again when it is assigned.</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</section>
+<section class="screen desktop" id="s-A5_Teams" hidden>
+<div style="width:100%;min-height:900px;display:flex;flex-wrap:wrap;background:#F5F7FA;font-family:'Inter',sans-serif;color:#142B45">
+<div style="flex:0 0 240px;display:flex"><nav aria-label="Admin" style="width:240px;height:100%;min-height:900px;box-sizing:border-box;background:#142B45;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px;font-family:'Inter',sans-serif">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+<div style="width:36px;height:36px;border-radius:10px;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+<div><div style="font-size:16px;font-weight:700;line-height:20px">FloodWatch</div><div style="font-size:12px;color:#B8C4D4;line-height:16px">Abuja · Administrator</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<a href="#A1_Overview" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+<a href="#A2_LiveMap" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Live Map</a>
+<a href="#A3_Reports" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Reports</a>
+<a href="#A5_Teams" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;background:#167D79;color:#fff;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.6 3.5 2.6 3.5 5.5"/></svg>Response Teams</a>
+<a href="#A6_Analytics" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</a>
+<a href="#" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:14px;font-size:12px;line-height:18px;color:#D5DEE9"><b style="color:#fff;display:block;font-size:13px">37 reports waiting</b>New reports need verification before they can be assigned.</div>
+<a href="#S1_StaffLogin" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;color:#B8C4D4;font-size:14px;font-weight:500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v16h5M16 8l4 4-4 4M20 12H9"/></svg>Log out</a>
+</div>
+</nav></div>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="flex:1 1 240px"><h1 style="margin:0;font-size:26px;line-height:34px;font-weight:700">Response teams</h1><div style="font-size:13px;color:#5B6B7F">Departments and the officials who receive assigned reports</div></div>
+<button style="height:44px;padding:0 18px;border-radius:10px;border:0;background:#167D79;color:#fff;font:600 14px 'Inter',sans-serif">Add official</button>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px">
+
+<section style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h2 style="margin:0;font-size:18px;font-weight:700">FEMD</h2><div style="font-size:13px;color:#5B6B7F">Flood and Emergency Management</div></div><div style="text-align:right"><div style="font-size:24px;font-weight:700;line-height:28px">9</div><div style="font-size:12px;color:#5B6B7F">open tasks</div></div></div>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #EEF1F5"><span style="width:40px;height:40px;border-radius:50%;background:#E9F3F2;color:#11615E;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">F1</span><div style="flex:1"><div style="font-size:14px;font-weight:600">Field Team 1</div><div style="font-size:12px;color:#5B6B7F">6 open tasks</div></div><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FFF2D6;color:#8F5200"><i style="width:6px;height:6px;border-radius:50%;background:#8F5200"></i>Busy</span></div>
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #EEF1F5"><span style="width:40px;height:40px;border-radius:50%;background:#E9F3F2;color:#11615E;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">F2</span><div style="flex:1"><div style="font-size:14px;font-weight:600">Field Team 2</div><div style="font-size:12px;color:#5B6B7F">3 open tasks</div></div><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2F4E8;color:#16703A"><i style="width:6px;height:6px;border-radius:50%;background:#16703A"></i>Available</span></div>
+</div></section>
+
+<section style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h2 style="margin:0;font-size:18px;font-weight:700">AEPB</h2><div style="font-size:13px;color:#5B6B7F">Environmental Protection Board</div></div><div style="text-align:right"><div style="font-size:24px;font-weight:700;line-height:28px">7</div><div style="font-size:12px;color:#5B6B7F">open tasks</div></div></div>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #EEF1F5"><span style="width:40px;height:40px;border-radius:50%;background:#E9F3F2;color:#11615E;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">S1</span><div style="flex:1"><div style="font-size:14px;font-weight:600">Sanitation Crew 1</div><div style="font-size:12px;color:#5B6B7F">4 open tasks</div></div><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2F4E8;color:#16703A"><i style="width:6px;height:6px;border-radius:50%;background:#16703A"></i>Available</span></div>
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #EEF1F5"><span style="width:40px;height:40px;border-radius:50%;background:#E9F3F2;color:#11615E;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">S2</span><div style="flex:1"><div style="font-size:14px;font-weight:600">Sanitation Crew 2</div><div style="font-size:12px;color:#5B6B7F">3 open tasks</div></div><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2F4E8;color:#16703A"><i style="width:6px;height:6px;border-radius:50%;background:#16703A"></i>Available</span></div>
+</div></section>
+
+<section style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h2 style="margin:0;font-size:18px;font-weight:700">FCTA Development Control</h2><div style="font-size:13px;color:#5B6B7F">Building on drainage paths and covers</div></div><div style="text-align:right"><div style="font-size:24px;font-weight:700;line-height:28px">4</div><div style="font-size:12px;color:#5B6B7F">open tasks</div></div></div>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #EEF1F5"><span style="width:40px;height:40px;border-radius:50%;background:#E9F3F2;color:#11615E;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">D1</span><div style="flex:1"><div style="font-size:14px;font-weight:600">Inspection Unit</div><div style="font-size:12px;color:#5B6B7F">4 open tasks</div></div><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FFF2D6;color:#8F5200"><i style="width:6px;height:6px;border-radius:50%;background:#8F5200"></i>Busy</span></div>
+</div></section>
+
+<section style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h2 style="margin:0;font-size:18px;font-weight:700">Fire Service</h2><div style="font-size:13px;color:#5B6B7F">Emergency response for severe flooding</div></div><div style="text-align:right"><div style="font-size:24px;font-weight:700;line-height:28px">2</div><div style="font-size:12px;color:#5B6B7F">open tasks</div></div></div>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #EEF1F5"><span style="width:40px;height:40px;border-radius:50%;background:#E9F3F2;color:#11615E;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">R1</span><div style="flex:1"><div style="font-size:14px;font-weight:600">Rescue Unit</div><div style="font-size:12px;color:#5B6B7F">2 open tasks</div></div><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2F4E8;color:#16703A"><i style="width:6px;height:6px;border-radius:50%;background:#16703A"></i>Available</span></div>
+</div></section>
+</div>
+</main>
+</div>
+</section>
+<section class="screen desktop" id="s-A6_Analytics" hidden>
+<div style="width:100%;min-height:900px;display:flex;flex-wrap:wrap;background:#F5F7FA;font-family:'Inter',sans-serif;color:#142B45">
+<div style="flex:0 0 240px;display:flex"><nav aria-label="Admin" style="width:240px;height:100%;min-height:900px;box-sizing:border-box;background:#142B45;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px;font-family:'Inter',sans-serif">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+<div style="width:36px;height:36px;border-radius:10px;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+<div><div style="font-size:16px;font-weight:700;line-height:20px">FloodWatch</div><div style="font-size:12px;color:#B8C4D4;line-height:16px">Abuja · Administrator</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<a href="#A1_Overview" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+<a href="#A2_LiveMap" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Live Map</a>
+<a href="#A3_Reports" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Reports</a>
+<a href="#A5_Teams" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.6 3.5 2.6 3.5 5.5"/></svg>Response Teams</a>
+<a href="#A6_Analytics" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;background:#167D79;color:#fff;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</a>
+<a href="#" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:14px;font-size:12px;line-height:18px;color:#D5DEE9"><b style="color:#fff;display:block;font-size:13px">37 reports waiting</b>New reports need verification before they can be assigned.</div>
+<a href="#S1_StaffLogin" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;color:#B8C4D4;font-size:14px;font-weight:500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v16h5M16 8l4 4-4 4M20 12H9"/></svg>Log out</a>
+</div>
+</nav></div>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="flex:1 1 240px"><h1 style="margin:0;font-size:26px;line-height:34px;font-weight:700">Analytics</h1><div style="font-size:13px;color:#5B6B7F">Hotspots and trends to help crews prevent floods, not only react</div></div>
+<span style="height:44px;padding:0 16px;border-radius:10px;background:#fff;border:1px solid #E2E8F0;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px">Last 8 weeks<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+<button style="height:44px;padding:0 16px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#142B45;font:600 14px 'Inter',sans-serif">Export report</button>
+</header>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5B6B7F;font-weight:500">Reports submitted</span><span style="font-size:30px;line-height:36px;font-weight:700">248</span></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5B6B7F;font-weight:500">Share verified</span><span style="font-size:30px;line-height:36px;font-weight:700">86%</span></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5B6B7F;font-weight:500">Avg. Reported → Resolved</span><span style="font-size:30px;line-height:36px;font-weight:700">2.4 days</span></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5B6B7F;font-weight:500">Repeat blocked drains</span><span style="font-size:30px;line-height:36px;font-weight:700">14</span></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5B6B7F;font-weight:500">Monthly active reporters</span><span style="font-size:30px;line-height:36px;font-weight:700">312</span></div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:2 1 460px;min-width:0;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:18px;font-weight:700">Reports per week</h2>
+<svg viewBox="0 0 560 220" width="100%" role="img" aria-label="Bar chart of reports per week over 8 weeks, rising from 22 to a peak of 61 in week 6 and settling at 38 in week 8" style="display:block;max-height:240px">
+<g stroke="#E2E8F0" stroke-width="1"><path d="M40 30H550M40 80H550M40 130H550M40 180H550"/></g>
+<g font-size="11" fill="#5B6B7F" font-family="Inter,sans-serif"><text x="30" y="34" text-anchor="end">60</text><text x="30" y="84" text-anchor="end">40</text><text x="30" y="134" text-anchor="end">20</text><text x="30" y="184" text-anchor="end">0</text></g>
+<g fill="#167D79">
+<rect x="56" y="125" width="38" height="55" rx="4"/><rect x="122" y="102" width="38" height="78" rx="4"/><rect x="188" y="110" width="38" height="70" rx="4"/><rect x="254" y="68" width="38" height="112" rx="4"/><rect x="320" y="50" width="38" height="130" rx="4"/><rect x="386" y="28" width="38" height="152" rx="4" fill="#142B45"/><rect x="452" y="60" width="38" height="120" rx="4"/><rect x="518" y="86" width="26" height="94" rx="4" fill="#9CCBC8"/>
+</g>
+<g font-size="11" fill="#5B6B7F" font-family="Inter,sans-serif" text-anchor="middle"><text x="75" y="200">Wk 1</text><text x="141" y="200">Wk 2</text><text x="207" y="200">Wk 3</text><text x="273" y="200">Wk 4</text><text x="339" y="200">Wk 5</text><text x="405" y="200">Wk 6</text><text x="471" y="200">Wk 7</text><text x="531" y="200">Wk 8</text></g>
+</svg>
+<div style="font-size:12px;color:#5B6B7F">Peak in week 6 followed heavy rainfall. Last bar is the current week so far.</div>
+</div>
+
+<div style="flex:1 1 300px;min-width:0;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:18px;font-weight:700">Where reports are in the flow</h2>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:13px"><b style="font-weight:600">Reported</b><span style="color:#5B6B7F">248</span></div><div style="height:10px;border-radius:5px;background:#EEF1F5"><div style="width:100%;height:10px;border-radius:5px;background:#475569"></div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:13px"><b style="font-weight:600">Verified</b><span style="color:#5B6B7F">213</span></div><div style="height:10px;border-radius:5px;background:#EEF1F5"><div style="width:86%;height:10px;border-radius:5px;background:#1A57A8"></div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:13px"><b style="font-weight:600">Assigned</b><span style="color:#5B6B7F">189</span></div><div style="height:10px;border-radius:5px;background:#EEF1F5"><div style="width:76%;height:10px;border-radius:5px;background:#4636A0"></div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:13px"><b style="font-weight:600">Cleared</b><span style="color:#5B6B7F">135</span></div><div style="height:10px;border-radius:5px;background:#EEF1F5"><div style="width:54%;height:10px;border-radius:5px;background:#11615E"></div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:13px"><b style="font-weight:600">Resolved</b><span style="color:#5B6B7F">129</span></div><div style="height:10px;border-radius:5px;background:#EEF1F5"><div style="width:52%;height:10px;border-radius:5px;background:#16703A"></div></div></div>
+</div>
+</section>
+
+<section style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:18px;font-weight:700">Drains that keep blocking</h2>
+<div style="overflow-x:auto"><div style="min-width:560px">
+<div style="display:grid;grid-template-columns:1fr 140px 120px 140px;gap:12px;padding:8px 0;font-size:12px;font-weight:600;color:#5B6B7F;border-bottom:1px solid #E2E8F0"><span>Location</span><span>Area</span><span>Times reported</span><span>Last reported</span></div>
+<div style="display:grid;grid-template-columns:1fr 140px 120px 140px;gap:12px;padding:12px 0;font-size:14px;border-bottom:1px solid #EEF1F5"><b style="font-weight:600">Lugbe Road, beside FHA Estate gate</b><span>Lugbe</span><span>6</span><span style="color:#5B6B7F">Today</span></div>
+<div style="display:grid;grid-template-columns:1fr 140px 120px 140px;gap:12px;padding:12px 0;font-size:14px;border-bottom:1px solid #EEF1F5"><b style="font-weight:600">Main road drain, Lokogoma</b><span>Lokogoma</span><span>5</span><span style="color:#5B6B7F">3 days ago</span></div>
+<div style="display:grid;grid-template-columns:1fr 140px 120px 140px;gap:12px;padding:12px 0;font-size:14px"><b style="font-weight:600">Estate drain, Trademore</b><span>Trademore</span><span>4</span><span style="color:#5B6B7F">1 week ago</span></div>
+</div></div>
+</section>
+</main>
+</div>
+</section>
+<section class="screen desktop" id="s-G1_MyTasks" hidden>
+<div style="width:100%;min-height:900px;display:flex;flex-wrap:wrap;background:#F5F7FA;font-family:'Inter',sans-serif;color:#142B45">
+<div style="flex:0 0 240px;display:flex"><nav aria-label="Government official" style="width:240px;height:100%;min-height:900px;box-sizing:border-box;background:#142B45;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px;font-family:'Inter',sans-serif">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+<div style="width:36px;height:36px;border-radius:10px;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+<div><div style="font-size:16px;font-weight:700;line-height:20px">FloodWatch</div><div style="font-size:12px;color:#B8C4D4;line-height:16px">Abuja · FEMD Official</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<a href="#G1_MyTasks" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;background:#167D79;color:#fff;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>My Assignments</a>
+<a href="#G2_TaskUpdate" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Update Status</a>
+<a href="#A2_LiveMap" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Map</a>
+<a href="#A5_Teams" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.6 3.5 2.6 3.5 5.5"/></svg>Department</a>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:14px;font-size:12px;line-height:18px;color:#D5DEE9"><b style="color:#fff;display:block;font-size:13px">Evidence required</b>Add a photo when you mark an assignment Cleared or Resolved.</div>
+<a href="#S1_StaffLogin" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;color:#B8C4D4;font-size:14px;font-weight:500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v16h5M16 8l4 4-4 4M20 12H9"/></svg>Log out</a>
+</div>
+</nav></div>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="flex:1 1 240px"><h1 style="margin:0;font-size:26px;line-height:34px;font-weight:700">My assignments</h1><div style="font-size:13px;color:#5B6B7F">FEMD Field Team 2 · Sorted by priority</div></div>
+<button aria-label="Notifications, 1 new" style="position:relative;width:44px;height:44px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;color:#142B45;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><i style="position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#D92D20;border:2px solid #fff"></i></button>
+<span style="width:44px;height:44px;border-radius:50%;background:#142B45;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">F2</span>
+</header>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5B6B7F;font-weight:500">Newly assigned</span><span style="font-size:30px;line-height:36px;font-weight:700;color:#4636A0">3</span></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5B6B7F;font-weight:500">In progress</span><span style="font-size:30px;line-height:36px;font-weight:700">1</span></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5B6B7F;font-weight:500">Resolved this week</span><span style="font-size:30px;line-height:36px;font-weight:700;color:#16703A">11</span></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<span style="width:6px;align-self:stretch;border-radius:3px;background:#D92D20"></span>
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-2042 · Blocked drain</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#ECE9FB;color:#4636A0"><i style="width:6px;height:6px;border-radius:50%;background:#4636A0"></i>Assigned</span></div>
+<b style="font-size:16px;font-weight:600">Drain blocked beside primary school</b>
+<span style="font-size:13px;color:#5B6B7F">Lugbe Road, beside FHA Estate gate · 80 m from a school · assigned 20 min ago</span></div>
+<a href="#G2_TaskUpdate" style="height:44px;padding:0 20px;border-radius:10px;background:#167D79;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center">Update status</a>
+</div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<span style="width:6px;align-self:stretch;border-radius:3px;background:#D92D20"></span>
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-2027 · Blocked drain</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E9F3F2;color:#11615E"><i style="width:6px;height:6px;border-radius:50%;background:#11615E"></i>Cleared</span></div>
+<b style="font-size:16px;font-weight:600">Repeat blockage on main road drain</b>
+<span style="font-size:13px;color:#5B6B7F">Lokogoma · busy road · evidence photo needed to resolve</span></div>
+<a href="#G2_TaskUpdate" style="height:44px;padding:0 20px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#142B45;font-size:14px;font-weight:600;display:flex;align-items:center">Update status</a>
+</div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<span style="width:6px;align-self:stretch;border-radius:3px;background:#F59E0B"></span>
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-2036 · Blocked drain</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FFF2D6;color:#8F5200"><i style="width:6px;height:6px;border-radius:50%;background:#8F5200"></i>Medium</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#ECE9FB;color:#4636A0"><i style="width:6px;height:6px;border-radius:50%;background:#4636A0"></i>Assigned</span></div>
+<b style="font-size:16px;font-weight:600">Silt blocking estate drain</b>
+<span style="font-size:13px;color:#5B6B7F">Trademore · residential · assigned 2 hrs ago</span></div>
+<a href="#G2_TaskUpdate" style="height:44px;padding:0 20px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#142B45;font-size:14px;font-weight:600;display:flex;align-items:center">Update status</a>
+</div>
+</section>
+</main>
+</div>
+</section>
+<section class="screen desktop" id="s-G2_TaskUpdate" hidden>
+<div style="width:100%;min-height:900px;display:flex;flex-wrap:wrap;background:#F5F7FA;font-family:'Inter',sans-serif;color:#142B45">
+<div style="flex:0 0 240px;display:flex"><nav aria-label="Government official" style="width:240px;height:100%;min-height:900px;box-sizing:border-box;background:#142B45;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px;font-family:'Inter',sans-serif">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+<div style="width:36px;height:36px;border-radius:10px;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+<div><div style="font-size:16px;font-weight:700;line-height:20px">FloodWatch</div><div style="font-size:12px;color:#B8C4D4;line-height:16px">Abuja · FEMD Official</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<a href="#G1_MyTasks" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>My Assignments</a>
+<a href="#G2_TaskUpdate" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;background:#167D79;color:#fff;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Update Status</a>
+<a href="#A2_LiveMap" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Map</a>
+<a href="#A5_Teams" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#C3CEDC;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.6 3.5 2.6 3.5 5.5"/></svg>Department</a>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:14px;font-size:12px;line-height:18px;color:#D5DEE9"><b style="color:#fff;display:block;font-size:13px">Evidence required</b>Add a photo when you mark an assignment Cleared or Resolved.</div>
+<a href="#S1_StaffLogin" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;color:#B8C4D4;font-size:14px;font-weight:500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v16h5M16 8l4 4-4 4M20 12H9"/></svg>Log out</a>
+</div>
+</nav></div>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<a href="#G1_MyTasks" aria-label="Back to assignments" style="width:44px;height:44px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;display:flex;align-items:center;justify-content:center;color:#142B45"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+<div style="flex:1 1 300px"><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:700">FW-2042 · Update status</h1><div style="font-size:13px;color:#5B6B7F">Drain blocked beside primary school · Lugbe</div></div>
+<span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:#ECE9FB;color:#4636A0"><i style="width:6px;height:6px;border-radius:50%;background:#4636A0"></i>Assigned</span>
+</header>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<section style="flex:2 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden">
+<div style="height:200px;position:relative"><div style="width:100%;height:100%;position:relative;overflow:hidden;background:#EEF1EA">
+<svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="position:absolute;inset:0;display:block" aria-hidden="true">
+<rect width="800" height="800" fill="#EEF1EA"/>
+<path d="M-20 560 C120 520 220 600 360 560 S620 470 820 520 L820 640 C640 600 520 690 360 660 S100 650 -20 680z" fill="#CFE3F0"/>
+<path d="M520 60h200v150H520z" fill="#DCE9D3"/>
+<path d="M60 90h180v120H60z" fill="#DCE9D3"/>
+<g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round">
+<path d="M-20 300 L820 270"/><path d="M-20 420 L820 440"/><path d="M-20 130 L820 160"/><path d="M-20 740 L820 720"/>
+<path d="M260 -20 L290 820"/><path d="M500 -20 L470 820"/><path d="M700 -20 L720 820"/><path d="M90 -20 L70 820"/>
+</g>
+<g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M-20 220 L820 210"/><path d="M-20 360 L820 350"/><path d="M-20 500 L820 490"/><path d="M-20 620 L820 610"/>
+<path d="M170 -20 L180 820"/><path d="M380 -20 L370 820"/><path d="M600 -20 L610 820"/><path d="M790 -20 L800 820"/>
+</g>
+<g stroke="#D9DED3" stroke-width="1.5" fill="none">
+<path d="M-20 300 L820 270"/><path d="M-20 420 L820 440"/><path d="M260 -20 L290 820"/><path d="M500 -20 L470 820"/>
+</g>
+<g fill="#E1E5DC">
+<rect x="296" y="316" width="52" height="34" rx="3"/><rect x="396" y="236" width="60" height="40" rx="3"/><rect x="520" y="316" width="64" height="40" rx="3"/><rect x="110" y="236" width="50" height="38" rx="3"/><rect x="620" y="376" width="56" height="40" rx="3"/><rect x="196" y="446" width="58" height="36" rx="3"/><rect x="396" y="446" width="66" height="34" rx="3"/><rect x="520" y="146" width="40" height="30" rx="3"/>
+</g>
+</svg>
+</div>
+<svg width="36" height="46" viewBox="0 0 44 56" style="position:absolute;left:50%;top:50%;margin:-46px 0 0 -18px" role="img" aria-label="Report location"><path d="M22 54C22 54 40 36 40 21A18 18 0 0 0 4 21c0 15 18 33 18 33z" fill="#D92D20" stroke="#fff" stroke-width="3"/><circle cx="22" cy="21" r="6" fill="#fff"/></svg></div>
+<div style="padding:16px 20px;display:flex;flex-direction:column;gap:6px"><b style="font-size:15px">Lugbe Road, beside FHA Estate gate</b><span style="font-size:13px;color:#5B6B7F">8.9786° N, 7.3857° E · primary school 80 m away</span><span style="font-size:13px;line-height:20px">"Water is overflowing onto the road after the drain filled with silt."</span></div>
+</div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px;font-weight:700">History</h2>
+<div style="font-size:13px;line-height:20px;color:#3F4F63"><b>10:05 am</b> · Assigned to FEMD Field Team 2 by Administrator<br><b>9:40 am</b> · Verified by Administrator<br><b>9:12 am</b> · Reported by resident</div>
+</div>
+</section>
+
+<section style="flex:3 1 400px;min-width:0;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font-size:18px;font-weight:700">Post an update</h2>
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+<legend style="font-size:13px;font-weight:600;padding:0 0 8px">New status</legend>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div style="min-height:56px;box-sizing:border-box;border:2px solid #167D79;background:#E9F3F2;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center"><b style="font-size:14px;color:#11615E">Cleared</b><span style="font-size:12px;color:#3D5A5A">Blockage removed, water draining</span></div>
+<div style="min-height:56px;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center"><b style="font-size:14px">Resolved</b><span style="font-size:12px;color:#5B6B7F">Fully fixed, no further action</span></div>
+</div>
+</fieldset>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="nt" style="font-size:13px;font-weight:600">Note for the resident and administrator</label><textarea id="nt" placeholder="What was done? For example: silt and refuse removed, drain flowing." style="height:96px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:12px 14px;font:14px/20px 'Inter',sans-serif;color:#142B45;resize:none"></textarea></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:600">Evidence photo <span style="font-weight:500;color:#5B6B7F">· required for Cleared and Resolved</span></span>
+<div style="height:120px;border:2px dashed #94A3B8;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;color:#142B45;font-size:14px;font-weight:600"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#167D79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Add photo</div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px"><a href="#G1_MyTasks" style="height:48px;padding:0 24px;border-radius:10px;background:#167D79;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center">Post update</a><a href="#G1_MyTasks" style="height:48px;padding:0 20px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#142B45;font-size:15px;font-weight:600;display:flex;align-items:center">Cancel</a></div>
+<div style="font-size:12px;color:#5B6B7F;line-height:18px">The resident gets an alert, and the administrator sees the new status on the map.</div>
+</section>
+</div>
+</main>
+</div>
+</section>
+<section class="screen desktop" id="s-Main" hidden>
+<div style="width:100%;max-width:1440px;margin:0 auto;min-height:1340px;box-sizing:border-box;padding:56px 64px;background:#F5F7FA;display:flex;flex-direction:column;gap:48px;font-family:'Inter',sans-serif;color:#142B45">
+
+<div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+<div style="width:56px;height:56px;border-radius:14px;background:#167D79;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+<div style="flex:1 1 320px">
+<h1 style="margin:0;font-size:32px;line-height:40px;font-weight:700">FloodWatch Abuja — Design system</h1>
+<p style="margin:4px 0 0;font-size:15px;line-height:22px;color:#5B6B7F">Report floods and blocked drains. See them mapped, prioritised and tracked until resolved. Team Atmostech · v1.0</p>
+</div>
+</div>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-size:20px;font-weight:700">1 · Colour</h2>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden"><div style="height:72px;background:#142B45"></div><div style="padding:12px"><div style="font-size:13px;font-weight:600">Navy</div><div style="font-size:12px;color:#5B6B7F">#142B45 · text, sidebar</div></div></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden"><div style="height:72px;background:#167D79"></div><div style="padding:12px"><div style="font-size:13px;font-weight:600">Teal</div><div style="font-size:12px;color:#5B6B7F">#167D79 · primary action</div></div></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden"><div style="height:72px;background:#E9F3F2"></div><div style="padding:12px"><div style="font-size:13px;font-weight:600">Soft teal</div><div style="font-size:12px;color:#5B6B7F">#E9F3F2 · selected, tint</div></div></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden"><div style="height:72px;background:#F5F7FA;border-bottom:1px solid #E2E8F0"></div><div style="padding:12px"><div style="font-size:13px;font-weight:600">Mist</div><div style="font-size:12px;color:#5B6B7F">#F5F7FA · app background</div></div></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden"><div style="height:72px;background:#5B6B7F"></div><div style="padding:12px"><div style="font-size:13px;font-weight:600">Slate</div><div style="font-size:12px;color:#5B6B7F">#5B6B7F · secondary text</div></div></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden"><div style="height:72px;background:#E2E8F0"></div><div style="padding:12px"><div style="font-size:13px;font-weight:600">Line</div><div style="font-size:12px;color:#5B6B7F">#E2E8F0 · borders</div></div></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:14px;font-weight:600">Report status — Reported → Verified → Assigned → Cleared → Resolved</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#EEF1F5;color:#475569"><i style="width:6px;height:6px;border-radius:50%;background:#475569"></i>Reported</span>
+<span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E3EEFC;color:#1A57A8"><i style="width:6px;height:6px;border-radius:50%;background:#1A57A8"></i>Verified</span>
+<span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#ECE9FB;color:#4636A0"><i style="width:6px;height:6px;border-radius:50%;background:#4636A0"></i>Assigned</span>
+<span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E9F3F2;color:#11615E"><i style="width:6px;height:6px;border-radius:50%;background:#11615E"></i>Cleared</span>
+<span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2F4E8;color:#16703A"><i style="width:6px;height:6px;border-radius:50%;background:#16703A"></i>Resolved</span>
+<span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#fff;border:1px solid #CBD5E1;color:#475569">Rejected</span>
+</div>
+<div style="font-size:12px;color:#5B6B7F;line-height:18px">Every status is shown as a word plus a dot, never colour alone.</div>
+</div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:14px;font-weight:600">Priority (calculated) and severity (reported)</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High</span>
+<span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FFF2D6;color:#8F5200"><i style="width:6px;height:6px;border-radius:50%;background:#8F5200"></i>Medium</span>
+<span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2F4E8;color:#16703A"><i style="width:6px;height:6px;border-radius:50%;background:#16703A"></i>Low</span>
+</div>
+<div style="display:flex;gap:16px;align-items:center;font-size:12px;color:#5B6B7F"><span style="display:flex;align-items:center;gap:6px"><i style="width:14px;height:14px;border-radius:50%;background:#D92D20;border:2px solid #fff;box-shadow:0 0 0 1px #94A3B8"></i>Map pin high</span><span style="display:flex;align-items:center;gap:6px"><i style="width:14px;height:14px;border-radius:50%;background:#F59E0B;border:2px solid #fff;box-shadow:0 0 0 1px #94A3B8"></i>medium</span><span style="display:flex;align-items:center;gap:6px"><i style="width:14px;height:14px;border-radius:50%;background:#16A34A;border:2px solid #fff;box-shadow:0 0 0 1px #94A3B8"></i>low / resolved</span></div>
+<div style="font-size:12px;color:#5B6B7F;line-height:18px">Priority rises with severity and proximity to schools, hospitals and busy roads.</div>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-size:20px;font-weight:700">2 · Typography — Inter</h2>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px">
+<div style="display:flex;align-items:baseline;gap:16px"><span style="width:96px;font-size:12px;color:#5B6B7F;flex:none">Display 28/36 · 700</span><span style="font-size:28px;line-height:36px;font-weight:700">Report a flood</span></div>
+<div style="display:flex;align-items:baseline;gap:16px"><span style="width:96px;font-size:12px;color:#5B6B7F;flex:none">Title 22/30 · 700</span><span style="font-size:22px;line-height:30px;font-weight:700">Reports awaiting review</span></div>
+<div style="display:flex;align-items:baseline;gap:16px"><span style="width:96px;font-size:12px;color:#5B6B7F;flex:none">Heading 18/26 · 600</span><span style="font-size:18px;line-height:26px;font-weight:600">Blocked drain near school</span></div>
+<div style="display:flex;align-items:baseline;gap:16px"><span style="width:96px;font-size:12px;color:#5B6B7F;flex:none">Body 14/22 · 400</span><span style="font-size:14px;line-height:22px">Water is overflowing onto the road after the drain filled with silt.</span></div>
+<div style="display:flex;align-items:baseline;gap:16px"><span style="width:96px;font-size:12px;color:#5B6B7F;flex:none">Label 13/18 · 600</span><span style="font-size:13px;line-height:18px;font-weight:600">Street address</span></div>
+<div style="display:flex;align-items:baseline;gap:16px"><span style="width:96px;font-size:12px;color:#5B6B7F;flex:none">Caption 12/18 · 500</span><span style="font-size:12px;line-height:18px;font-weight:500;color:#5B6B7F">Updated 12 minutes ago</span></div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-size:20px;font-weight:700">3 · Spacing, radius, elevation</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;font-weight:600">4-pt spacing scale</div>
+<div style="display:flex;align-items:flex-end;gap:12px;font-size:11px;color:#5B6B7F"><span><i style="display:block;width:4px;height:4px;background:#167D79;margin-bottom:4px"></i>4</span><span><i style="display:block;width:8px;height:8px;background:#167D79;margin-bottom:4px"></i>8</span><span><i style="display:block;width:12px;height:12px;background:#167D79;margin-bottom:4px"></i>12</span><span><i style="display:block;width:16px;height:16px;background:#167D79;margin-bottom:4px"></i>16</span><span><i style="display:block;width:24px;height:24px;background:#167D79;margin-bottom:4px"></i>24</span><span><i style="display:block;width:32px;height:32px;background:#167D79;margin-bottom:4px"></i>32</span><span><i style="display:block;width:48px;height:48px;background:#167D79;margin-bottom:4px"></i>48</span></div>
+<div style="font-size:12px;color:#5B6B7F;line-height:18px">Mobile gutter 16 · desktop gutter 24 · desktop page padding 32</div></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;font-weight:600">Radius</div>
+<div style="display:flex;gap:12px;align-items:center;font-size:11px;color:#5B6B7F"><span style="text-align:center"><i style="display:block;width:44px;height:44px;border:2px solid #167D79;border-radius:8px;margin-bottom:4px"></i>8 chip</span><span style="text-align:center"><i style="display:block;width:44px;height:44px;border:2px solid #167D79;border-radius:10px;margin-bottom:4px"></i>10 input</span><span style="text-align:center"><i style="display:block;width:44px;height:44px;border:2px solid #167D79;border-radius:12px;margin-bottom:4px"></i>12 card</span><span style="text-align:center"><i style="display:block;width:44px;height:44px;border:2px solid #167D79;border-radius:22px;margin-bottom:4px"></i>pill</span></div></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;font-weight:600">Elevation</div>
+<div style="display:flex;gap:16px"><div style="width:84px;height:52px;border-radius:12px;background:#fff;border:1px solid #E2E8F0;font-size:11px;color:#5B6B7F;display:flex;align-items:center;justify-content:center">Flat card</div><div style="width:84px;height:52px;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(20,43,69,.14);font-size:11px;color:#5B6B7F;display:flex;align-items:center;justify-content:center">Floating</div></div></div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-size:20px;font-weight:700">4 · Components</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px"><div style="font-size:14px;font-weight:600">Buttons · 44 px tall</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button style="height:44px;padding:0 20px;border-radius:10px;border:0;background:#167D79;color:#fff;font-size:14px;font-weight:600">Primary</button>
+<button style="height:44px;padding:0 20px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#142B45;font-size:14px;font-weight:600">Secondary</button>
+<button style="height:44px;padding:0 16px;border-radius:10px;border:0;background:transparent;color:#167D79;font-size:14px;font-weight:600">Ghost</button>
+<button style="height:44px;padding:0 20px;border-radius:10px;border:1px solid #F2B8B2;background:#fff;color:#B42318;font-size:14px;font-weight:600">Reject</button>
+</div></div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;font-weight:600">Text field</div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="fx1" style="font-size:13px;font-weight:600">Street address</label><input id="fx1" value="Lugbe Road, by FHA Estate" style="height:44px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:10px;padding:0 14px;font:14px 'Inter',sans-serif;color:#142B45"><span style="font-size:12px;color:#5B6B7F">Add a landmark to help crews find it.</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="fx2" style="font-size:13px;font-weight:600">Phone</label><input id="fx2" value="080" style="height:44px;box-sizing:border-box;border:2px solid #B42318;border-radius:10px;padding:0 14px;font:14px 'Inter',sans-serif;color:#142B45"><span style="font-size:12px;color:#B42318;font-weight:500">Enter a complete 11-digit number.</span></div></div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;font-weight:600">Severity selector</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="border:1.5px solid #CBD5E1;border-radius:10px;padding:10px 6px;text-align:center;font-size:13px;font-weight:600;min-height:44px;box-sizing:border-box">Low<div style="font-size:11px;font-weight:400;color:#5B6B7F">Puddles</div></div>
+<div style="border:2px solid #167D79;background:#E9F3F2;border-radius:10px;padding:10px 6px;text-align:center;font-size:13px;font-weight:600;min-height:44px;box-sizing:border-box">Medium<div style="font-size:11px;font-weight:400;color:#3D5A5A">Road wet</div></div>
+<div style="border:1.5px solid #CBD5E1;border-radius:10px;padding:10px 6px;text-align:center;font-size:13px;font-weight:600;min-height:44px;box-sizing:border-box">High<div style="font-size:11px;font-weight:400;color:#5B6B7F">Impassable</div></div>
+</div>
+<div style="font-size:12px;color:#5B6B7F;line-height:18px">Selected state: teal border + soft-teal fill + bold label.</div></div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;font-weight:600">Report card</div>
+<div style="border:1px solid #E2E8F0;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#5B6B7F;font-weight:500">FW-2041 · Blocked drain</span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#FDECEA;color:#B42318"><i style="width:6px;height:6px;border-radius:50%;background:#B42318"></i>High</span></div>
+<div style="font-size:15px;font-weight:600;line-height:22px">Drain blocked beside primary school</div>
+<div style="font-size:13px;color:#5B6B7F">Lugbe · 12 min ago</div>
+<div><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E3EEFC;color:#1A57A8"><i style="width:6px;height:6px;border-radius:50%;background:#1A57A8"></i>Verified</span></div></div></div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;font-weight:600">Status tracker</div>
+<div style="display:flex;align-items:center;gap:0">
+<span style="width:20px;height:20px;border-radius:50%;background:#167D79;display:flex;align-items:center;justify-content:center;flex:none"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><i style="height:2px;flex:1;background:#167D79"></i>
+<span style="width:20px;height:20px;border-radius:50%;background:#167D79;display:flex;align-items:center;justify-content:center;flex:none"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><i style="height:2px;flex:1;background:#167D79"></i>
+<span style="width:20px;height:20px;border-radius:50%;border:3px solid #167D79;background:#fff;box-sizing:border-box;flex:none"></span><i style="height:2px;flex:1;background:#CBD5E1"></i>
+<span style="width:20px;height:20px;border-radius:50%;border:2px solid #CBD5E1;background:#fff;box-sizing:border-box;flex:none"></span><i style="height:2px;flex:1;background:#CBD5E1"></i>
+<span style="width:20px;height:20px;border-radius:50%;border:2px solid #CBD5E1;background:#fff;box-sizing:border-box;flex:none"></span></div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#5B6B7F"><span>Reported</span><span>Verified</span><span style="color:#142B45;font-weight:700">Assigned</span><span>Cleared</span><span>Resolved</span></div></div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;font-weight:600">Navigation</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="height:44px;border-radius:10px;background:#E9F3F2;color:#11615E;font-size:14px;font-weight:600;display:flex;align-items:center;padding:0 14px;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Reports (active)</div>
+<div style="height:44px;border-radius:10px;color:#5B6B7F;font-size:14px;font-weight:500;display:flex;align-items:center;padding:0 14px;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Live Map</div></div></div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-size:20px;font-weight:700">5 · Iconography and principles</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;gap:20px;color:#142B45;flex-wrap:wrap;align-items:center">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Overview"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Map"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="List"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Team"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.6 3.5 2.6 3.5 5.5"/></svg>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Analytics"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Notifications"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Camera"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Location"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Warning"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Search"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+<span style="font-size:12px;color:#5B6B7F;flex-basis:100%">Outline icons · 24 px grid · 1.8 px stroke · rounded caps. Always paired with a text label in navigation.</span>
+</div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:22px">
+<div><b>Report in under a minute.</b> Photo, location and severity are the only required fields.</div>
+<div><b>Always show where a report stands.</b> The five-step tracker appears on every report.</div>
+<div><b>Built for patchy data.</b> Light screens, saved drafts, one task per screen.</div>
+<div><b>Accessible.</b> 44 px targets, 4.5:1 text contrast, status never by colour alone.</div>
+</div>
+</div>
+</section>
+</div>
+</section>
+<section class="screen desktop" id="s-InfoArch" hidden>
+<div style="width:100%;max-width:1440px;margin:0 auto;min-height:900px;box-sizing:border-box;padding:56px 64px;background:#F5F7FA;display:flex;flex-direction:column;gap:32px;font-family:'Inter',sans-serif;color:#142B45">
+<div><h1 style="margin:0;font-size:32px;line-height:40px;font-weight:700">Structure and user flow</h1>
+<p style="margin:6px 0 0;font-size:15px;line-height:22px;color:#5B6B7F;max-width:760px">Three roles, one report lifecycle. Every report moves Reported → Verified → Assigned → Cleared → Resolved, and the resident is told at each step.</p></div>
+
+<div style="display:flex;align-items:center;gap:0;flex-wrap:wrap;row-gap:12px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px 18px;min-width:150px"><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#EEF1F5;color:#475569"><i style="width:6px;height:6px;border-radius:50%;background:#475569"></i>Reported</span><div style="font-size:13px;margin-top:8px;color:#3F4F63">Resident sends photo, location, severity</div></div>
+<i style="width:32px;height:2px;background:#94A3B8"></i>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px 18px;min-width:150px"><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E3EEFC;color:#1A57A8"><i style="width:6px;height:6px;border-radius:50%;background:#1A57A8"></i>Verified</span><div style="font-size:13px;margin-top:8px;color:#3F4F63">Admin confirms, sets priority. Spam is rejected</div></div>
+<i style="width:32px;height:2px;background:#94A3B8"></i>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px 18px;min-width:150px"><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#ECE9FB;color:#4636A0"><i style="width:6px;height:6px;border-radius:50%;background:#4636A0"></i>Assigned</span><div style="font-size:13px;margin-top:8px;color:#3F4F63">Admin sends it to an agency and official</div></div>
+<i style="width:32px;height:2px;background:#94A3B8"></i>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px 18px;min-width:150px"><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E9F3F2;color:#11615E"><i style="width:6px;height:6px;border-radius:50%;background:#11615E"></i>Cleared</span><div style="font-size:13px;margin-top:8px;color:#3F4F63">Official removes the problem, adds photo</div></div>
+<i style="width:32px;height:2px;background:#94A3B8"></i>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px 18px;min-width:150px"><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E2F4E8;color:#16703A"><i style="width:6px;height:6px;border-radius:50%;background:#16703A"></i>Resolved</span><div style="font-size:13px;margin-top:8px;color:#3F4F63">Closed. Resident sees the outcome</div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start">
+<section style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:18px;font-weight:700">Resident · mobile</h2>
+<div style="font-size:13px;color:#5B6B7F;line-height:19px">Register, log in, report, track, get alerts, view the map.</div>
+<div style="font-size:14px;line-height:24px"><b>R1</b> Log in · <b>R2</b> Register<br><b>R3</b> Home map<br><b>R4</b> New report → <b>R5</b> Pin location → <b>R6</b> Submitted<br><b>R7</b> My reports → <b>R8</b> Report tracking<br><b>R9</b> Alerts</div>
+</section>
+<section style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:18px;font-weight:700">Administrator · web</h2>
+<div style="font-size:13px;color:#5B6B7F;line-height:19px">Review, verify or reject, prioritise, assign, view the map.</div>
+<div style="font-size:14px;line-height:24px"><b>S1</b> Staff log in<br><b>A1</b> Overview · <b>A2</b> Live map<br><b>A3</b> Reports queue → <b>A4</b> Review and assign<br><b>A5</b> Response teams · <b>A6</b> Analytics</div>
+</section>
+<section style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:18px;font-weight:700">Government official · web</h2>
+<div style="font-size:13px;color:#5B6B7F;line-height:19px">Receive assigned reports, update status with evidence, view the map.</div>
+<div style="font-size:14px;line-height:24px"><b>S1</b> Staff log in<br><b>G1</b> My assignments → <b>G2</b> Update status<br>Map and department views reuse <b>A2</b> and <b>A5</b></div>
+</section>
+</div>
+
+<section style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:18px;font-weight:700">Design decisions and open questions for the team</h2>
+<div style="font-size:14px;line-height:22px;display:flex;flex-direction:column;gap:4px">
+<div><b>Built from the ER diagram:</b> report form fields match REPORT, LOCATION and REPORT_IMAGE. Review and assign match ASSIGNMENT. Status posts match STATUS_UPDATE.</div>
+<div><b>Settings:</b> listed in the Admin sidebar but not designed yet.</div>
+<div><b>To confirm:</b> the ER diagram and flowchart use Pending / In Progress / Resolved, while the Week 2 proposal uses five statuses. These screens use the five-status flow.</div>
+<div><b>To confirm:</b> residents must log in to report (as in the use case diagram). A no-account quick report could be added later.</div>
+</div></section>
+</div>
+</section>
+<script>
+(function(){
+  var screens=document.querySelectorAll('.screen');
+  var jump=document.getElementById('jump');
+  function show(){
+    var n=(location.hash||'').replace('#','')||'R1_Login';
+    var found=false;
+    screens.forEach(function(s){var on=s.id==='s-'+n;s.hidden=!on;if(on)found=true;});
+    if(!found){n='R1_Login';document.getElementById('s-R1_Login').hidden=false;}
+    jump.value=n;
+    window.scrollTo(0,0);
+  }
+  jump.addEventListener('change',function(){location.hash=jump.value;});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#"]');
+    if(a)e.preventDefault();
+  });
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+</body>
+</html>
