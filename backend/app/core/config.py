@@ -24,6 +24,13 @@ class Settings(BaseSettings):
     MEDIUM_PRIORITY_THRESHOLD: int = 3
     HIGH_PRIORITY_THRESHOLD: int = 7
 
+    # Admin JWT authentication and seed settings (FR-01, FR-02)
+    JWT_SECRET_KEY: str = "dev-only-change-me-in-production"
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 720
+    ADMIN_EMAIL: str = ""
+    ADMIN_PASSWORD: str = ""
+
     # Cloudinary external photo storage (FR-03, NFR)
     CLOUDINARY_CLOUD_NAME: str = ""
     CLOUDINARY_API_KEY: str = ""
